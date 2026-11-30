@@ -1785,7 +1785,7 @@ function yokohama_concierge_send_reservation_emails($post_id, $form_data, $amoun
     $admin_message .= "決済金額: ¥" . number_format($amount_total) . "\n\n";
     
     // 予約内容の詳細を追加
-    if (isset($form_data['guideCourse'])) {
+    if (!empty($form_data['guideCourse'])) {
         $course_label = $form_data['guideCourse'];
         $course_map = array(
             'half_audio' => '半日コース（音声ガイド）',
@@ -1808,22 +1808,22 @@ function yokohama_concierge_send_reservation_emails($post_id, $form_data, $amoun
             $admin_message .= "  人数: 大人{$guide_adults}名 / 子供{$guide_children}名\n";
         }
     }
-    if (isset($form_data['hotelDate'])) {
+    if (!empty($form_data['hotelDate'])) {
         $admin_message .= "ホテル予約代行: " . $form_data['hotelDate'] . "\n";
-        if (isset($form_data['hotelFinalSelection'])) {
+        if (!empty($form_data['hotelFinalSelection'])) {
             $admin_message .= "  選択された提案: 提案(" . $form_data['hotelFinalSelection'] . ")\n";
         }
     }
-    if (isset($form_data['diningDate'])) {
+    if (!empty($form_data['diningDate'])) {
         $admin_message .= "飲食店舗予約代行: " . $form_data['diningDate'] . "\n";
         if (!empty($form_data['diningTime'])) {
             $admin_message .= "  予約時間: " . $form_data['diningTime'] . "\n";
         }
-        if (isset($form_data['diningFinalSelection'])) {
+        if (!empty($form_data['diningFinalSelection'])) {
             $admin_message .= "  選択された提案: 提案(" . $form_data['diningFinalSelection'] . ")\n";
         }
     }
-    if (isset($form_data['luggageCount'])) {
+    if (isset($form_data['luggageCount']) && intval($form_data['luggageCount']) > 0) {
         $admin_message .= "トランクお預かり: " . $form_data['luggageCount'] . "個\n";
         if (!empty($form_data['luggageTime'])) {
             $admin_message .= "  お預かり時間: " . $form_data['luggageTime'] . "\n";
@@ -1858,7 +1858,7 @@ function yokohama_concierge_send_reservation_emails($post_id, $form_data, $amoun
     $customer_message .= "お支払い金額：¥" . number_format($amount_total) . "\n";
     
     // 予約内容の詳細
-    if (isset($form_data['guideCourse'])) {
+    if (!empty($form_data['guideCourse'])) {
         $course_label = $form_data['guideCourse'];
         $course_map = array(
             'half_audio' => '半日コース（音声ガイド）',
@@ -1873,7 +1873,7 @@ function yokohama_concierge_send_reservation_emails($post_id, $form_data, $amoun
         }
         $customer_message .= "【観光ガイドサービス】\n";
         $customer_message .= "コース：" . $course_label . "\n";
-        if (isset($form_data['guideArea'])) {
+        if (!empty($form_data['guideArea'])) {
             $customer_message .= "エリア：" . $form_data['guideArea'] . "\n";
         }
         if (!empty($form_data['guideDate'])) {
@@ -1886,23 +1886,23 @@ function yokohama_concierge_send_reservation_emails($post_id, $form_data, $amoun
         }
         $customer_message .= "\n";
     }
-    if (isset($form_data['hotelDate'])) {
+    if (!empty($form_data['hotelDate'])) {
         $customer_message .= "【ホテル予約代行サービス】\n";
         $customer_message .= "予約日：" . $form_data['hotelDate'] . "\n";
-        if (isset($form_data['hotelFinalSelection'])) {
+        if (!empty($form_data['hotelFinalSelection'])) {
             $proposal_num = $form_data['hotelFinalSelection'];
             $proposal_text = isset($form_data['hotelProposal' . $proposal_num]) ? $form_data['hotelProposal' . $proposal_num] : '';
             $customer_message .= "ご提案内容：" . $proposal_text . "\n";
         }
         $customer_message .= "\n";
     }
-    if (isset($form_data['diningDate'])) {
+    if (!empty($form_data['diningDate'])) {
         $customer_message .= "【飲食店舗・アトラクション予約代行サービス】\n";
         $customer_message .= "予約日：" . $form_data['diningDate'] . "\n";
         if (!empty($form_data['diningTime'])) {
             $customer_message .= "予約時間：" . $form_data['diningTime'] . "\n";
         }
-        if (isset($form_data['diningFinalSelection'])) {
+        if (!empty($form_data['diningFinalSelection'])) {
             $proposal_num = $form_data['diningFinalSelection'];
             $proposal_text = isset($form_data['diningProposal' . $proposal_num]) ? $form_data['diningProposal' . $proposal_num] : '';
             $customer_message .= "ご提案内容：" . $proposal_text . "\n";
