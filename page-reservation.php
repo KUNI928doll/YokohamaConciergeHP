@@ -72,6 +72,7 @@ get_header();
     </table>
     <p class="reservation__price-note">※ 8名1組までの料金です。内容詳細は観光ガイドサービスページをご参照ください。</p>
     <p class="reservation__price-note">※ 各施設の入場料金がある施設については、各施設で実費精算でお願いします。（ハマナビ料金には含まれておりません）</p>
+    <p class="reservation__price-note">※ ご利用日の前日・当日のご予約は、別途1,000円（税込）を申し受けます。</p>
   </div>
 
   <!-- 予約代行サービス -->
@@ -90,7 +91,7 @@ get_header();
           <td>¥2,200</td>
         </tr>
         <tr>
-          <td>飲食店舗予約</td>
+          <td>飲食店舗・アトラクション予約</td>
           <td>¥2,200</td>
         </tr>
       </tbody>
@@ -98,6 +99,7 @@ get_header();
     <p class="reservation__price-note">
       ※ 予約代行以外のお支払いは、現地事業者への実費精算となります。
     </p>
+    <p class="reservation__price-note">※ ご利用日の前日・当日のご予約は、別途1,000円（税込）を申し受けます。</p>
   </div>
 
   <!-- トランクお預かりサービス -->
