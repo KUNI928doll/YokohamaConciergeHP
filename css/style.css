@@ -12781,6 +12781,12 @@ button {
   }
 }
 
+@media (min-width: 1201px) {
+  .reserve-guide-fee {
+    padding-top: 60px;
+  }
+}
+
 .privacy-page {
   padding: 120px 20px 150px;
   background: #f9fafb;
