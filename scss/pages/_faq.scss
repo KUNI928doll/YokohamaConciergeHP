@@ -412,19 +412,12 @@
   animation: cloudFloat 6s ease-in-out infinite;
   max-width: 100%;
 
-  // 雲の絵の右はしは、白い部分（絵の高さの 82.3%〜97.4%）がまっすぐ切れていて、本来は画面の右はしの外に隠れる作り。
-  // 広い画面では雲を 1366px の枠にそろえたので切れ目が見えてしまう。白い部分を画面の右はしまでのばしてつなぐ
-  // （はみ出した分は .faq の overflow: hidden で切れる）
+  // 雲の絵の右はしは白い部分がまっすぐ切れていて、本来は画面の右はしの外に隠れる作り。
+  // カモメと雲のかたまり（.faq-decorations）は広い画面で 1366px の枠にそろえているが、雲だけは画面の右はしに戻して
+  // 切れ目を画面の外に隠す（枠の右はしから画面の右はしまでの距離 (100vw - 1366px) / 2 だけ右へ。
+  // 100vw はスクロールバーの分だけ少し外に出るが、.faq の overflow: hidden で切れるので横スクロールは出ない）
   @media (min-width: 1367px) {
-    &::after {
-      content: "";
-      position: absolute;
-      left: calc(100% - 2px);
-      top: 82.3%;
-      bottom: 2.6%;
-      width: 100vw;
-      background: #fff;
-    }
+    right: calc((1366px - 100vw) / 2);
   }
 
   @include mq($until: mid-pc) {

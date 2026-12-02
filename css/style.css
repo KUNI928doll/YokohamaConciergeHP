@@ -5041,14 +5041,8 @@ img {
   max-width: 100%;
 }
 @media (min-width: 1367px) {
-  .faq__cloud::after {
-    content: "";
-    position: absolute;
-    left: calc(100% - 2px);
-    top: 82.3%;
-    bottom: 2.6%;
-    width: 100vw;
-    background: #fff;
+  .faq__cloud {
+    right: calc((1366px - 100vw) / 2);
   }
 }
 @media (max-width: 1200px) {
