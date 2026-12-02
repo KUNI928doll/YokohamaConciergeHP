@@ -6516,6 +6516,7 @@ img {
   text-align: center;
   background: url("../images/contact/contact-bg.png") no-repeat center top;
   background-size: cover;
+  background-position-y: min(0px, 120px - 5.0327vw);
   margin-top: clamp(-150px, -18.10576222vw, -130px);
   margin-bottom: clamp(-200px, -15vw, -150px);
   z-index: 99;
