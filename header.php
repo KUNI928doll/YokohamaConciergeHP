@@ -86,9 +86,24 @@
                                     </a>
                                 </li>
                             </ul>
-                            <p class="header__time">
-                                対応時間 10:00〜18:00<span class="u-pc">/不定休</span><span class="u-sp"> <br>/不定休</span>
-                            </p>
+                            <?php
+                            // 営業時間とAIチャットの案内（言語ごとの文言。TranslatePress には訳させない）
+                            $yc_trp_lang = isset($GLOBALS['TRP_LANGUAGE']) ? $GLOBALS['TRP_LANGUAGE'] : 'ja';
+                            $yc_time_texts = array(
+                                'ja' => array('hours' => '営業時間 10:00〜18:00（日本時間）<span class="header__time-nowrap">／不定休</span>', 'chat' => 'AIチャットで24時間ご相談OK'),
+                                'en' => array('hours' => 'Business hours: 10:00–18:00 (Japan time)', 'chat' => 'AI chat available 24/7'),
+                                'zh' => array('hours' => '營業時間 10:00〜18:00（日本時間）', 'chat' => 'AI聊天24小時隨時諮詢'),
+                                'ko' => array('hours' => '영업시간 10:00~18:00 (일본 시간)', 'chat' => 'AI 채팅으로 24시간 상담 가능'),
+                            );
+                            $yc_time_key = strtolower(substr($yc_trp_lang, 0, 2));
+                            $yc_time_text = isset($yc_time_texts[$yc_time_key]) ? $yc_time_texts[$yc_time_key] : $yc_time_texts['ja'];
+                            ?>
+                            <div class="header__time" data-no-translation>
+                                <p class="header__time-hours"><?php echo wp_kses($yc_time_text['hours'], array('span' => array('class' => array()))); ?></p>
+                                <button type="button" class="header__chat js-chat-open" data-fallback-url="<?php echo esc_url(home_url('/contact/')); ?>">
+                                    <span aria-hidden="true">💬</span> <span class="header__chat-text"><?php echo esc_html($yc_time_text['chat']); ?></span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>

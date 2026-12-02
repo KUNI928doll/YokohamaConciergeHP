@@ -1,6 +1,33 @@
 "use strict";
 
+// 「AIチャットで24時間ご相談OK」を押したらチャットボット（takumi-dx）を開く
+const initChatOpen = () => {
+  const chatButtons = document.querySelectorAll('.js-chat-open');
+  if (!chatButtons.length) return;
+
+  const handleChatOpen = (event) => {
+    const launcher   = document.getElementById('launcher');
+    const chatWindow = document.getElementById('chatWindow');
+
+    if (launcher) {
+      launcher.click();
+      return;
+    }
+    if (chatWindow) {
+      chatWindow.classList.add('open');
+      return;
+    }
+    // チャットボットが読み込めていないときはお問い合わせページへ
+    const fallbackUrl = event.currentTarget.dataset.fallbackUrl;
+    if (fallbackUrl) window.location.href = fallbackUrl;
+  };
+
+  chatButtons.forEach((btn) => btn.addEventListener('click', handleChatOpen));
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+  initChatOpen();
+
   const toggle = document.querySelector('.header__toggle');
   const nav = document.querySelector('.header__nav--sp');
   const overlay = document.querySelector('.spmenu__overlay');

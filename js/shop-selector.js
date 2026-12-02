@@ -28,7 +28,8 @@ const TRANSLATIONS = {
     modalTitleRestaurant: 'レストランを選択',
     noResults:            '条件に合うお店が見つかりませんでした。<br>エリア・料理ジャンル・ご希望金額の条件を変更してお試しください。',
     priceUnknown:         '要確認',
-    coupon:               'クーポンあり',
+    coupon:               'クーポン付き',
+    couponNote:           '🎫印のお店は、ハマナビ特典のクーポンが使えます。',
     website:              'ウェブサイト',
     addToProposal:        '提案に追加',
     toastAdded:           '{name} を提案に追加しました',
@@ -49,7 +50,8 @@ const TRANSLATIONS = {
     modalTitleRestaurant: 'Select Restaurant',
     noResults:            'No shops found matching your criteria.<br>Please try changing the area, cuisine type, or budget.',
     priceUnknown:         'Contact us',
-    coupon:               'Coupon available',
+    coupon:               'Coupon',
+    couponNote:           '🎫 Shops with this mark offer a Hamanavi coupon.',
     website:              'Website',
     addToProposal:        'Add to Proposal',
     toastAdded:           '{name} added to proposal',
@@ -70,7 +72,8 @@ const TRANSLATIONS = {
     modalTitleRestaurant: '选择餐厅',
     noResults:            '未找到符合条件的店铺。<br>请尝试更改地区、菜系或预算条件。',
     priceUnknown:         '请咨询',
-    coupon:               '有优惠券',
+    coupon:               '優惠券',
+    couponNote:           '🎫 標示的店家可使用濱導優惠券。',
     website:              '网站',
     addToProposal:        '添加到提案',
     toastAdded:           '{name} 已添加到提案',
@@ -91,7 +94,8 @@ const TRANSLATIONS = {
     modalTitleRestaurant: '레스토랑 선택',
     noResults:            '조건에 맞는 가게를 찾을 수 없습니다.<br>지역, 요리 종류, 예산 조건을 변경해 주세요.',
     priceUnknown:         '문의 필요',
-    coupon:               '쿠폰 있음',
+    coupon:               '쿠폰',
+    couponNote:           '🎫 표시가 있는 가게에서는 하마나비 쿠폰을 사용할 수 있어요.',
     website:              '웹사이트',
     addToProposal:        '제안에 추가',
     toastAdded:           '{name} 제안에 추가되었습니다',
@@ -293,7 +297,16 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     }
 
-    return shops;
+    // クーポン提携店（coupon_available が 1）を先頭に並べる（それ以外は元の順番のまま）
+    return shops
+      .map((shop, i) => ({ shop, i }))
+      .sort((a, b) => (isCouponShop(b.shop) - isCouponShop(a.shop)) || (a.i - b.i))
+      .map(item => item.shop);
+  }
+
+  // クーポン提携店か
+  function isCouponShop(shop) {
+    return shop.coupon_available === '1' ? 1 : 0;
   }
 
   // ホテル選択ボタン
@@ -337,25 +350,32 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
 
-    let html = '<div class="shop-list">';
+    let html = '';
+    if (shops.some(isCouponShop)) {
+      html += `<p class="shop-select-modal__coupon-note">${t('couponNote')}</p>`;
+    }
+    html += '<div class="shop-list">';
     shops.forEach((shop, index) => {
       const shopId     = `shop-${index}`;
       const rankNum    = parseInt(shop.price_rank);
       const priceLabel = (!isNaN(rankNum) && PRICE_RANK_LABELS[rankNum]) ? PRICE_RANK_LABELS[rankNum] : t('priceUnknown');
-      const coupon     = shop.coupon_available === '1'
-        ? `<span class="shop-card__coupon"><i class="fas fa-tag" aria-hidden="true"></i> ${t('coupon')}</span>`
+      const hasCoupon  = isCouponShop(shop) === 1;
+      const coupon     = hasCoupon
+        ? `<span class="shop-card__coupon"><span aria-hidden="true">🎫</span> ${t('coupon')}</span>`
         : '';
 
       html += `
-        <div class="shop-card" data-shop-id="${shopId}" data-shop-name="${escapeHtml(shop.name)}">
+        <div class="shop-card${hasCoupon ? ' shop-card--coupon' : ''}" data-shop-id="${shopId}" data-shop-name="${escapeHtml(shop.name)}">
           <div class="shop-card__header">
-            <h4 class="shop-card__name">${escapeHtml(shop.name)}</h4>
+            <div class="shop-card__title">
+              <h4 class="shop-card__name">${escapeHtml(shop.name)}</h4>
+              ${coupon}
+            </div>
             <span class="shop-card__price">${priceLabel}</span>
           </div>
           <div class="shop-card__meta">
             <span class="shop-card__area"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> ${escapeHtml(shop.area)}</span>
             ${shop.cuisine_type ? `<span class="shop-card__category"><i class="fas fa-utensils" aria-hidden="true"></i> ${escapeHtml(shop.cuisine_type)}</span>` : ''}
-            ${coupon}
           </div>
           ${shop.description ? `<p class="shop-card__description">${escapeHtml(shop.description)}</p>` : ''}
           ${shop.business_hours ? `<p class="shop-card__hours"><i class="fas fa-clock" aria-hidden="true"></i> ${escapeHtml(shop.business_hours)}</p>` : ''}

@@ -1283,6 +1283,10 @@ html[lang=en-GB] .header .tel-orange {
   margin: 0;
 }
 .header .header__time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
   font-size: clamp(1.4rem, 1.2vw, 1.8rem);
   line-height: 1.4;
   color: var(--color-main);
@@ -1291,6 +1295,29 @@ html[lang=en-GB] .header .tel-orange {
   word-wrap: break-word;
   word-break: break-word;
   max-width: 300px;
+}
+.header .header__chat {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .header .header__chat:hover {
+    opacity: 0.7;
+  }
+}
+.header .header__chat-text {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.header .header__time-nowrap {
+  white-space: nowrap;
 }
 .header .header__btn {
   display: flex;
@@ -7942,6 +7969,46 @@ img {
 }
 .shop-card__actions .btn {
   flex: 1;
+}
+.shop-card--coupon {
+  border: 2px solid var(--color-accent);
+  background: #fff8f1;
+}
+.shop-card__title {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.shop-card__title .shop-card__name {
+  flex: 0 1 auto;
+}
+.shop-card__coupon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.4;
+  border-radius: 16px;
+  white-space: nowrap;
+}
+
+.shop-select-modal__coupon-note {
+  margin-bottom: 16px;
+  padding: 10px 16px;
+  background: #fff8f1;
+  border: 1px solid rgba(234, 111, 0, 0.4);
+  border-radius: 8px;
+  color: var(--color-text);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 .reservation__price {
