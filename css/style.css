@@ -6782,6 +6782,27 @@ img {
   flex-shrink: 0;
 }
 
+@media (max-width: 1023px) {
+  .contact .contact__decos {
+    width: 180px;
+    bottom: 89px;
+    right: 16px;
+  }
+  .contact .speech-bubble-imgwrap--contact {
+    margin-bottom: 5px;
+  }
+  .contact .speech-bubble-text--contact {
+    width: 76%;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .contact .character--contact {
+    width: 100%;
+  }
+  .contact__inner {
+    padding-bottom: 405px;
+  }
+}
 .sub-hero--reservation {
   background: linear-gradient(135deg, rgba(29, 67, 117, 0.95), rgba(29, 80, 162, 0.85));
   color: var(--color-bg);

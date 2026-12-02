@@ -322,3 +322,33 @@
 }
 
 
+
+// 1023px以下：白い箱の横に吹き出しとカモメを置く余白が無く、ボタンに重なるため、
+// 吹き出しとカモメを小さくして箱の下に置き、そのぶん箱の下の余白を広げる
+@media (max-width: 1023px) {
+  .contact {
+    .contact__decos {
+      width: 180px;
+      bottom: 89px;
+      right: 16px;
+    }
+
+    .speech-bubble-imgwrap--contact {
+      margin-bottom: 5px;
+    }
+
+    .speech-bubble-text--contact {
+      width: 76%;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    .character--contact {
+      width: 100%;
+    }
+  }
+
+  .contact__inner {
+    padding-bottom: 405px;
+  }
+}
