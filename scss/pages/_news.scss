@@ -6,11 +6,6 @@
   position: relative;
   background: url("../images/news/wave-bg.png") repeat center top;
   background-size: cover;
-  // 背景画像の上のふちは透明な波（いちばん深いところで画像の高さの 321px）。cover で横に引き伸ばされると
-  // 波が深くなり、約2190pxより広い画面では白い見出し「お知らせ・イベント」が上の欄の灰色に乗って読めなくなるため、
-  // 透明な波が 230px より深くならないよう、広い画面のときだけ画像を上へずらす
-  // （11.784vw = 321px ÷ 画像の幅 2724px。約1950px 以下はずらさない）
-  background-position-y: min(0px, calc(230px - 11.784vw));
   width: 100%;
   margin-top: -80px; // 上に移動
   padding-bottom: 110px;
@@ -23,7 +18,11 @@
       font-family: var(--font-sub);
       font-size: clamp(1.6rem, 2vw, 2rem);
       margin-bottom: 8px;
-      margin-top: clamp(40px, 12vw, 108px);
+      // 背景画像の上は「透明 → 灰色の波 → 青い波」の順。cover で横に引き伸ばされると青い波の始まりが下がり、
+      // 約1950pxより広い画面では白い見出しが灰色の波に乗って読めなくなるので、そのときだけ見出しを下げて
+      // 青い波の始まり（いちばん深いところで 11.784vw = 321px ÷ 画像の幅 2724px）より 20px 下に置く
+      // （欄の上の余白 150px があるので 11.784vw + 20px - 150px）。背景はずらさない（灰色の波が切れるため）
+      margin-top: max(clamp(40px, 12vw, 108px), calc(11.784vw - 130px));
     }
 
     .section-title__icon--wave {

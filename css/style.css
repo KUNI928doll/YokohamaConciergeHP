@@ -5086,7 +5086,6 @@ img {
   position: relative;
   background: url("../images/news/wave-bg.png") repeat center top;
   background-size: cover;
-  background-position-y: min(0px, 230px - 11.784vw);
   width: 100%;
   margin-top: -80px;
   padding-bottom: 110px;
@@ -5097,7 +5096,7 @@ img {
   font-family: var(--font-sub);
   font-size: clamp(1.6rem, 2vw, 2rem);
   margin-bottom: 8px;
-  margin-top: clamp(40px, 12vw, 108px);
+  margin-top: max(clamp(40px, 12vw, 108px), 11.784vw - 130px);
 }
 .news .section-title--news .section-title__icon--wave {
   width: 80px;
