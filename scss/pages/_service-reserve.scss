@@ -244,7 +244,7 @@
     width: 314px;
     z-index: -1;
 
-    @include mq($until: tab) {
+    @include mq($until: mid-pc) {
       position: static;
       width: 100%;
       max-width: 300px;
@@ -275,7 +275,7 @@
       border-radius: 16px;
     }
 
-    @include mq($until: tab) {
+    @include mq($until: mid-pc) {
       position: static;
       width: 100%;
       max-width: 280px;
@@ -311,7 +311,7 @@
     align-items: center;
     justify-content: center;
     margin-left: 0;
-    margin-top: 0;
+    margin-top: 80px;
     margin-bottom: 60px;
     width: 100%;
     order: 2;
@@ -363,7 +363,7 @@
     top: 0;
     left: 0;
 
-    @include mq($until: tab) {
+    @include mq($until: mid-pc) {
       width: 100%;
       max-width: 450px;
       height: auto;
@@ -732,7 +732,7 @@
     top: 326px;
     background: url(../images/service-reserve/mascot@2x.png) center center /contain no-repeat;
 
-    @include mq($until: tab) {
+    @include mq($until: mid-pc) {
       display: none;
      }
   }

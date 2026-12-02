@@ -11977,7 +11977,7 @@ img {
   width: 314px;
   z-index: -1;
 }
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   .category--stay .category__image {
     position: static;
     width: 100%;
@@ -12008,7 +12008,7 @@ img {
 .category--stay .category__image2 img {
   border-radius: 16px;
 }
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   .category--stay .category__image2 {
     position: static;
     width: 100%;
@@ -12044,7 +12044,7 @@ img {
     align-items: center;
     justify-content: center;
     margin-left: 0;
-    margin-top: 0;
+    margin-top: 80px;
     margin-bottom: 60px;
     width: 100%;
     order: 2;
@@ -12097,7 +12097,7 @@ img {
   top: 0;
   left: 0;
 }
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   .category--eat .category__shape {
     width: 100%;
     max-width: 450px;
@@ -12455,7 +12455,7 @@ img {
   top: 326px;
   background: url(../images/service-reserve/mascot@2x.png) center center/contain no-repeat;
 }
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   .container::before {
     display: none;
   }
