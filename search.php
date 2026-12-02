@@ -21,7 +21,7 @@ get_header();
             <div class="search-results__inner">
                 <?php if (have_posts()) : ?>
                     <p class="search-results__summary" data-search-summary>
-                        「<?php echo get_search_query(); ?>」の検索結果: <?php echo $wp_query->found_posts; ?>件
+                        「<?php echo esc_html(get_search_query()); ?>」の検索結果: <?php echo (int) $wp_query->found_posts; ?>件
                     </p>
                     
                     <ul class="search-results__list" data-search-list>
@@ -46,7 +46,7 @@ get_header();
                                             <?php echo get_the_date(); ?>
                                         </time>
                                         <span class="search-results__type">
-                                            <?php echo get_post_type_object(get_post_type())->labels->singular_name; ?>
+                                            <?php echo esc_html(get_post_type_object(get_post_type())->labels->singular_name); ?>
                                         </span>
                                     </div>
                                 </article>
@@ -66,7 +66,7 @@ get_header();
                 <?php else : ?>
                     <p class="search-results__summary" data-search-summary>
                         <?php if (get_search_query()) : ?>
-                            「<?php echo get_search_query(); ?>」の検索結果: 0件
+                            「<?php echo esc_html(get_search_query()); ?>」の検索結果: 0件
                         <?php else : ?>
                             キーワードを入力して検索してください。
                         <?php endif; ?>

@@ -20,7 +20,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic&display=swap" rel="stylesheet">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="<?php echo get_template_directory_uri(); ?>/css/reset.min.css">
+    <link rel="stylesheet" href="<?php echo esc_url(get_template_directory_uri()); ?>/css/reset.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- Slick -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
@@ -36,14 +36,14 @@
                 <!-- PC用ロゴ -->
                 <div class="u-visible-pc">
                     <a href="<?php echo esc_url(home_url('/')); ?>">
-                        <img src="<?php echo get_template_directory_uri(); ?>/images/header_logo-pc.png" alt="YOKOHAMA Concierge" width="900" height="232">
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/images/header_logo-pc.png" alt="YOKOHAMA Concierge" width="900" height="232">
                     </a>
                 </div>
 
                 <!-- SP用ロゴ -->
                 <div class="u-visible-sp">
                     <a href="<?php echo esc_url(home_url('/')); ?>">
-                        <img src="<?php echo get_template_directory_uri(); ?>/images/header_logo-sp.png" alt="YOKOHAMA Concierge" width="200" height="204">
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/images/header_logo-sp.png" alt="YOKOHAMA Concierge" width="200" height="204">
                     </a>
                 </div>
             </div>
@@ -54,14 +54,14 @@
                     <ul class="header__utility-list">
                         <li class="header__utility-item header__utility-item--wide">
                             <div class="header__language-wrapper lang-switch">
-                                <img loading="lazy" src="<?php echo get_template_directory_uri(); ?>/images/header_globeicon.png" alt="地球アイコン"
+                                <img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/header_globeicon.png" alt="地球アイコン"
                                     class="header__icon header__icon--globe" width="26" height="24">
                                 <?php echo do_shortcode('[language-switcher]'); ?>
                             </div>
                         </li>
                         <li class="header__utility-item header__utility-item--xwide">
                             <a href="/contact/" class="header__utility-link is-column is-gap-large">
-                                <img loading="lazy" src="<?php echo get_template_directory_uri(); ?>/images/header_mailicon.png" alt="メールアイコン"
+                                <img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/header_mailicon.png" alt="メールアイコン"
                                     class="header__icon header__icon--mail" width="25" height="18">
                                 メール
                             </a>
@@ -73,14 +73,14 @@
                             <ul class="header__tel-list">
                                 <li class="header__nav-item">
                                     <a href="tel:+81456812737" class="header__nav-link tel-blue">
-                                        <img loading="lazy" src="<?php echo get_template_directory_uri(); ?>/images/header_phoneicon.png" alt="電話アイコン"
+                                        <img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/header_phoneicon.png" alt="電話アイコン"
                                             class="header__icon header__icon--phone" width="17" height="20">
                                         045-681-2737
                                     </a>
                                 </li>
                                 <li class="header__nav-item">
                                     <a href="tel:+817015263845" class="header__nav-link tel-orange">
-                                        <img loading="lazy" src="<?php echo get_template_directory_uri(); ?>/images/header_mobileicon.png" alt="携帯アイコン"
+                                        <img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/header_mobileicon.png" alt="携帯アイコン"
                                             class="header__icon header__icon--mobile" width="14" height="21">
                                         070-1526-3845
                                     </a>
@@ -111,7 +111,7 @@
             <!-- SP用言語切り替え（ハンバーガー外） -->
             <div class="header__lang-sp">
                 <div class="header__language-wrapper lang-switch">
-                    <img loading="lazy" src="<?php echo get_template_directory_uri(); ?>/images/header_globeicon.png" alt="地球アイコン"
+                    <img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/header_globeicon.png" alt="地球アイコン"
                         class="header__icon header__icon--globe" width="26" height="24">
                     <?php echo do_shortcode('[language-switcher]'); ?>
                 </div>
@@ -121,20 +121,20 @@
             <div class="header__tel-sp">
                 <button type="button" class="header__tel-sp-btn js-tel-dropdown" aria-expanded="false" aria-controls="header-tel-sp-list"
                     aria-label="電話をかける">
-                    <img src="<?php echo get_template_directory_uri(); ?>/images/header_phoneicon.png" alt="" aria-hidden="true"
+                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/images/header_phoneicon.png" alt="" aria-hidden="true"
                         class="header__tel-sp-icon" width="17" height="20">
                     <span class="header__tel-sp-text" aria-hidden="true">TEL</span>
                 </button>
                 <ul id="header-tel-sp-list" class="header__tel-sp-list">
                     <li>
                         <a href="tel:+81456812737" class="header__tel-sp-link">
-                            <img src="<?php echo get_template_directory_uri(); ?>/images/header_phoneicon.png" alt="" aria-hidden="true" width="17" height="20">
+                            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/images/header_phoneicon.png" alt="" aria-hidden="true" width="17" height="20">
                             045-681-2737
                         </a>
                     </li>
                     <li>
                         <a href="tel:+817015263845" class="header__tel-sp-link header__tel-sp-link--mobile">
-                            <img src="<?php echo get_template_directory_uri(); ?>/images/header_mobileicon.png" alt="" aria-hidden="true" width="14" height="21">
+                            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/images/header_mobileicon.png" alt="" aria-hidden="true" width="14" height="21">
                             070-1526-3845
                         </a>
                     </li>
@@ -165,7 +165,7 @@
                     <ul class="spmenu__list">
                         <li class="spmenu__item spmenu__item--has-sub">
                             <button type="button" class="spmenu__trigger js-spmenu-dropdown" aria-expanded="false">
-                                <img loading="lazy" src="<?php echo get_template_directory_uri(); ?>/images/icon-service.png" alt="" class="spmenu__icon" aria-hidden="true" width="52" height="52">
+                                <img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/icon-service.png" alt="" class="spmenu__icon" aria-hidden="true" width="52" height="52">
                                 サービス紹介
                                 <span class="spmenu__caret" aria-hidden="true"></span>
                             </button>
@@ -175,13 +175,13 @@
                                 <li><a href="<?php echo esc_url(home_url('/service-tour-guide')); ?>">観光ガイドサービス</a></li>
                             </ul>
                         </li>
-                        <li><a href="<?php echo esc_url(home_url('/yokohama')); ?>"><img loading="lazy" src="<?php echo get_template_directory_uri(); ?>/images/icon-yokohama.png" alt=""
+                        <li><a href="<?php echo esc_url(home_url('/yokohama')); ?>"><img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/icon-yokohama.png" alt=""
                                     class="spmenu__icon" aria-hidden="true" width="60" height="60">横浜について</a>
                         </li>
-                        <li><a href="<?php echo esc_url(home_url('/#faq')); ?>"><img loading="lazy" src="<?php echo get_template_directory_uri(); ?>/images/icon-faq.png" alt="" class="spmenu__icon" aria-hidden="true" width="74" height="38">よくある質問</a></li>
-                        <li><a href="<?php echo esc_url(home_url('/news')); ?>"><img loading="lazy" src="<?php echo get_template_directory_uri(); ?>/images/icon-news.png" alt="" class="spmenu__icon" aria-hidden="true" width="52" height="52">お知らせ・イベント</a>
+                        <li><a href="<?php echo esc_url(home_url('/#faq')); ?>"><img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/icon-faq.png" alt="" class="spmenu__icon" aria-hidden="true" width="74" height="38">よくある質問</a></li>
+                        <li><a href="<?php echo esc_url(home_url('/news')); ?>"><img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/icon-news.png" alt="" class="spmenu__icon" aria-hidden="true" width="52" height="52">お知らせ・イベント</a>
                         </li>
-                        <li><a href="<?php echo esc_url(home_url('/contact')); ?>"><img loading="lazy" src="<?php echo get_template_directory_uri(); ?>/images/icon-mail.png" alt=""
+                        <li><a href="<?php echo esc_url(home_url('/contact')); ?>"><img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/icon-mail.png" alt=""
                                     class="spmenu__icon" aria-hidden="true" width="46" height="44">お問い合わせ</a></li>
                     </ul>
                 </div>

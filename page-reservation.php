@@ -10,7 +10,7 @@ get_header();
 <main id="main-content">
     <section class="sub-hero sub-hero--reservation">
         <div class="sub-hero__decoration">
-            <img loading="lazy" src="<?php echo get_template_directory_uri(); ?>/images/sub-hero__decoration.png" alt="" aria-hidden="true" width="1730" height="92">
+            <img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/sub-hero__decoration.png" alt="" aria-hidden="true" width="1730" height="92">
         </div>
         <div class="sub-hero__inner inner">
             <h1 class="sub-hero__title">ご予約フォーム</h1>
@@ -385,7 +385,7 @@ Please enter any special requests in English if possible."></textarea>
                                 for ($h = 0; $h < 24; $h++) {
                                     foreach (['00', '30'] as $m) {
                                         $val = sprintf('%02d:%s', $h, $m);
-                                        echo "<option value=\"{$val}\">{$val}</option>\n";
+                                        echo '<option value="' . esc_attr($val) . '">' . esc_html($val) . "</option>\n";
                                     }
                                 }
                                 ?>
@@ -518,7 +518,7 @@ Please enter any special requests (allergies, celebrations, or attraction detail
                                 for ($h = 0; $h < 24; $h++) {
                                     foreach (['00', '30'] as $m) {
                                         $val = sprintf('%02d:%s', $h, $m);
-                                        echo "<option value=\"{$val}\">{$val}</option>\n";
+                                        echo '<option value="' . esc_attr($val) . '">' . esc_html($val) . "</option>\n";
                                     }
                                 }
                                 ?>

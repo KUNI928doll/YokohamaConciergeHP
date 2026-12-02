@@ -2175,7 +2175,7 @@ function yokohama_concierge_google_analytics() {
     $ga_id = 'G-L9JN91M0TT';
     ?>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo esc_attr($ga_id); ?>"></script>
+    <script async src="<?php echo esc_url('https://www.googletagmanager.com/gtag/js?id=' . $ga_id); ?>"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
