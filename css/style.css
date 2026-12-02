@@ -20,10 +20,12 @@
   --font-size-xl: clamp(20px, calc(16.9727px + 0.8073vw), 28px);
   --font-size-2xl: clamp(24px, calc(19.4591px + 1.2109vw), 36px);
   --font-size-hero: clamp(24px, calc(12.2934px + 3.1217vw), 54px);
+  --font-size-hero-sub: clamp(14px, calc(11.6587px + 0.6243vw), 20px);
 }
 @media (min-width: 1367px) {
   :root {
     --font-size-hero: clamp(54px, 3.9531vw, 72px);
+    --font-size-hero-sub: clamp(20px, 1.4641vw, 28px);
   }
 }
 
@@ -2815,13 +2817,8 @@ body.spmenu-open .header__toggle {
   }
 }
 .hero__catch {
-  font-size: clamp(14px, 11.6587px + 0.6243vw, 20px);
+  font-size: var(--font-size-hero-sub);
   margin-top: -10px;
-}
-@media (min-width: 1367px) {
-  .hero__catch {
-    font-size: clamp(20px, 1.4641vw, 28px);
-  }
 }
 .hero__title {
   font-size: var(--font-size-hero);
