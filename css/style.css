@@ -2983,6 +2983,12 @@ body.spmenu-open .header__toggle {
   }
 }
 /* キャラ＋吹き出し（共通コンポーネント） */
+@media (min-width: 1367px) {
+  .speech-wrapper.-pos-bl {
+    left: max(20px, 50% - 699px);
+  }
+}
+
 .speech-wrapper {
   position: absolute;
   left: 20px;
@@ -3985,6 +3991,11 @@ img {
   width: 95px;
   z-index: 5;
 }
+@media (min-width: 1367px) {
+  .service .service__deco-line {
+    left: calc((100% - 1366px) / 2 + 94px);
+  }
+}
 @media (max-width: 768px) {
   .service .service__deco-line {
     display: none;
@@ -3993,6 +4004,13 @@ img {
 .service .service__deco-seagull {
   position: absolute;
   left: clamp(5%, 13vw, 13%);
+}
+@media (min-width: 1367px) {
+  .service .service__deco-seagull {
+    left: calc((100% - 1366px) / 2 + 177.58px);
+  }
+}
+.service .service__deco-seagull {
   top: clamp(10px, 2vw, 22px);
   width: clamp(40px, 5vw, 58px);
   animation: seagull-fly 8s ease-in-out infinite alternate;
@@ -4938,6 +4956,11 @@ img {
   right: 0;
   bottom: 0;
 }
+@media (min-width: 1367px) {
+  .faq-decorations {
+    right: calc((100% - 1366px) / 2 + 0px);
+  }
+}
 @media (max-width: 1200px) {
   .faq-decorations {
     right: 0;
@@ -5090,6 +5113,11 @@ img {
   width: min(276px, 20.24944974%);
   opacity: 0.9;
 }
+@media (min-width: 1367px) {
+  .news__decoration--top-right {
+    right: calc((100% - 1366px) / 2 + 40px);
+  }
+}
 @media (max-width: 1024px) {
   .news__decoration--top-right {
     top: 170px;
@@ -5109,6 +5137,11 @@ img {
   width: min(140px, 10.27146001%);
   height: auto;
   opacity: 0.8;
+}
+@media (min-width: 1367px) {
+  .news__decoration--bottom-left {
+    left: calc((100% - 1366px) / 2 + 91.2px);
+  }
 }
 @media (max-width: 1200px) {
   .news__decoration--bottom-left {
@@ -6563,6 +6596,13 @@ img {
   bottom: 140px;
   right: 50px;
   width: min(359px, 26vw);
+}
+@media (min-width: 1367px) {
+  .contact .contact__decos {
+    right: calc((100% - 1366px) / 2 + 50px);
+  }
+}
+.contact .contact__decos {
   z-index: 10;
   pointer-events: none;
   display: flex;

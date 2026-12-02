@@ -60,6 +60,7 @@
     aspect-ratio: 270 /150;
     width: min(276px,20.24944974%);
     opacity: 0.9;
+    @include deco-frame(right, 40px); // 広い画面では 1366px の枠のはしにそろえる
 
     @include mq(tab) {
       top: 170px;
@@ -78,6 +79,7 @@
     width: min(140px, 10.27146001%);
     height: auto;
     opacity: 0.8;
+    @include deco-frame(left, 91.2px); // 1366px のときの left（6.67644901% = 91.2px）で枠にそろえる
 
     @include mq($until: mid-pc) {
       width: clamp(100px, 12vw, 120px);

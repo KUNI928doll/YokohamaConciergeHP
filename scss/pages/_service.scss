@@ -21,6 +21,7 @@
     top: -168px;
     width: 95px;
     z-index: 5;
+    @include deco-frame(left, 94px); // 広い画面では 1366px の枠のはしにそろえる
 
     @include mq($until: sp-large) {
       display: none;
@@ -30,6 +31,7 @@
   .service__deco-seagull {
     position: absolute;
     left: clamp(5%, 13vw, 13%);
+    @include deco-frame(left, 177.58px); // 線と一緒に枠にそろえる（1366px のとき 13% = 177.58px）
     top: clamp(10px, 2vw, 22px);
     width: clamp(40px, 5vw, 58px);
     animation: seagull-fly 8s ease-in-out infinite alternate;

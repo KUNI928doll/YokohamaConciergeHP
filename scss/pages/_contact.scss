@@ -62,6 +62,7 @@
   bottom: 140px;
   right: 50px;
   width: min(359px, 26vw);
+  @include deco-frame(right, 50px); // 広い画面では 1366px の枠のはしにそろえる
   z-index: 10;
   pointer-events: none;
   display: flex;

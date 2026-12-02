@@ -350,6 +350,7 @@
   width: min(529px,38.64134405vw);
   right: 0;
   bottom: 0;
+  @include deco-frame(right, 0px); // 広い画面では 1366px の枠のはしにそろえる
   @include mq($until: mid-pc) {
     right: 0;
   }

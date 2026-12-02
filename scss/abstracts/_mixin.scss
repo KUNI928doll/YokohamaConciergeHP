@@ -23,6 +23,19 @@ $breakpoints: (
   }
 }
 
+// 飾り（カモメ・吹き出し・看板など）を「真ん中に置いた 1366px 幅の枠」のはしにそろえる
+// 1366px 以下はなにもしない（今の位置のまま）。それより広い画面では、枠ごと真ん中に寄せて、
+// 中身との距離を 1366px のときと同じに保つ（画面のはしに取り残されないようにする）
+// 使い方：@include deco-frame(right, 50px);  ← 1366px のときの「はしからの距離」を渡す
+// ※ 飾りの基準（position: relative の親）が画面いっぱいの幅であること
+$deco-frame-width: 1366px;
+
+@mixin deco-frame($side, $offset) {
+  @media (min-width: #{$deco-frame-width + 1px}) {
+    #{$side}: calc((100% - #{$deco-frame-width}) / 2 + #{$offset});
+  }
+}
+
 // ホバー（タッチデバイス除外）
 @mixin hover {
   @media (hover: hover) {
