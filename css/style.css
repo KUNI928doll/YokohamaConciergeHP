@@ -9910,6 +9910,7 @@ img {
   }
   .guide-spots__panel-map {
     height: auto;
+    text-align: center;
   }
   .guide-spots__panel-body {
     grid-template-columns: 1fr;
@@ -9917,6 +9918,7 @@ img {
   .guide-spots__list {
     width: 100%;
     margin-top: 0;
+    margin-inline: auto;
   }
   .guide-spots__right {
     width: 100%;
@@ -9925,7 +9927,9 @@ img {
     flex-direction: row;
     overflow-x: auto;
     gap: 12px;
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
     padding-bottom: 10px;
   }
   .guide-spots__gallery::-webkit-scrollbar {
