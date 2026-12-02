@@ -64,6 +64,9 @@
   .features__wrap{
     background-color: rgba(242, 246, 246, 0.85);
     backdrop-filter: blur(5px);
+    // 波（::before / ::after）との境目は、画面幅によって小数点の位置で切れて白い線が1本出るので、
+    // 波と同じ色を上下に 2px はみ出させてすき間をふさぐ（波の谷は隠さない）
+    box-shadow: 0 -2px 0 #f2f6f6, 0 2px 0 #f2f6f6;
     padding-block: 100px;
 
     @include mq($until: sp-large) {
