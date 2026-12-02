@@ -100,6 +100,9 @@
   padding: 150px 161px 160px;
   color: #fff;
   z-index: 3;
+  // 広い画面でも見出し「お知らせ・イベント」がカードから離れすぎないよう、左右の余白を 1366px の枠にそろえる
+  @include deco-frame(padding-left, 161px);
+  @include deco-frame(padding-right, 161px);
 
   @include mq($until: mid-pc) {
     padding: 130px 60px 80px;

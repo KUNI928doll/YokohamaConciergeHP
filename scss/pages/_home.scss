@@ -74,6 +74,11 @@
       left: 5%;
       width: clamp(100px, 18vw, 220px);
       animation-delay: 1.2s;
+      @include deco-frame(left, 68.3px); // 写真の外（下の欄）に出る花火。広い画面では 1366px の枠にそろえる（5% = 68.3px）
+      // 縦の位置も、写真の高さにつられて下へずれないよう 1366px のときの値（-64% = -441.6px）で止める
+      @media (min-width: 1367px) {
+        bottom: -441.6px;
+      }
 
       @include mq($until: mid-pc) {
         bottom: -57%;
@@ -110,6 +115,11 @@
       animation-delay: .6s;
       width: clamp(200px, calc(159.4173px + 10.8221 * 1vw), 304px);
       z-index: 10;
+      @include deco-frame(right, 2px); // 写真の外（下の欄）に出る花火。広い画面では 1366px の枠にそろえる
+      // 縦の位置も 1366px のときの値（-50% = -345px）で止める
+      @media (min-width: 1367px) {
+        bottom: -345px;
+      }
 
       @include mq($until: mid-pc) {
         bottom: -60%;
