@@ -12690,7 +12690,7 @@ button {
 
 .price {
   display: grid;
-  grid-template-columns: minmax(12em, auto) 1fr;
+  grid-template-columns: minmax(12em, auto) minmax(10em, 1fr);
   margin-bottom: 1em;
   width: 60%;
   gap: 0.5em;
@@ -12755,7 +12755,7 @@ button {
 .price__desc {
   grid-area: desc;
   font-weight: bold;
-  white-space: normal;
+  white-space: nowrap;
   word-wrap: break-word;
   word-break: break-word;
   overflow-wrap: break-word;
