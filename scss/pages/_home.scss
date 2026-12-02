@@ -609,3 +609,23 @@ img {
 
   }
 }
+// 写真の下のカモメ（769〜1365px）
+// 白い帯（メニュー）の左端が画面幅に合わせて左へ寄ってくるのに、カモメは 230px のままで羽が帯に重なるため、
+// 画面幅に合わせて小さくし、小さくした分だけ下へずらして「波の上に立つ」位置を保つ
+@media (min-width: 769px) and (max-width: 1365px) {
+  .header-pyoko .character {
+    width: clamp(130px, calc(25vw - 64px), 275px);
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .header-pyoko .character {
+    --y: calc(20px + (clamp(160px, 26vw, 230px) - clamp(130px, calc(25vw - 64px), 275px)) * 0.9);
+  }
+}
+
+@media (min-width: 1201px) and (max-width: 1365px) {
+  .header-pyoko .character {
+    --y: calc(20px + (clamp(180px, 22vw, 275px) - clamp(130px, calc(25vw - 64px), 275px)) * 0.9);
+  }
+}
