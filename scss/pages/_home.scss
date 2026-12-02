@@ -49,11 +49,6 @@
     filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .25));
     animation: floatY 6s ease-in-out infinite;
 
-    // ヒーローアニメーション最適化
-    &.--hide {
-      display: none !important;
-    }
-
     &--l1 {
       left: -3%;
       bottom: clamp(10%, calc(27% - (100vw - 375px) * 0.02), 0%);
@@ -387,11 +382,6 @@
   /* これを追加 👇 */
   --x: 20px;
   --y: 20px;
-
-  // ヒーローアニメーション最適化
-  &.--hide {
-    display: none !important;
-  }
 
   @include mq($until: mid-pc) {
     margin-top: -112px;
