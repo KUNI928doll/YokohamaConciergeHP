@@ -12808,6 +12808,31 @@ button {
     pointer-events: none;
   }
 }
+@media (min-width: 769px) {
+  .play-slider__bubble {
+    width: min(407px, 100%);
+    background-size: 100% 100%;
+    padding: 90px 0 62px;
+  }
+  .play-slider__bubble p {
+    position: relative;
+    top: auto;
+    left: 5%;
+    transform: none;
+    width: min(255px, 62%);
+    margin: 0 auto;
+  }
+  .play-slider__bubble--width {
+    width: min(447px, 100%);
+  }
+  .play-slider__bubble--width p {
+    width: min(255px, 62%);
+  }
+  html[lang^=en] .play-slider__bubble p {
+    font-size: 1.3rem;
+    line-height: 1.6;
+  }
+}
 .privacy-page {
   padding: 120px 20px 150px;
   background: #f9fafb;

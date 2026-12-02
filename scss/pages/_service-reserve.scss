@@ -1105,3 +1105,40 @@ button {
     pointer-events: none;
   }
 }
+
+// 「あそぶ」のスライダーの吹き出し（769px 以上）
+// ・吹き出しが 407px 固定で、スライド 1 枚（1024px 以上で 308〜379px）より広く、となりと重なっていた
+//   → スライドの幅までに収める
+// ・文が雲の絵の決まった位置に絶対配置で置かれ、英語・韓国語など長い文が雲からはみ出していた
+//   → 文をふつうに並べて、雲の絵（背景）を文の長さに合わせて縦にのばす
+// ・1201px 以上では灰色の箱が絶対配置で、高くなっても下の料金表を押し下げないので、
+//   英語だけ文字を少し小さくして、雲が高くなりすぎないようにする
+@media (min-width: 769px) {
+  .play-slider__bubble {
+    width: min(407px, 100%);
+    background-size: 100% 100%;
+    padding: 90px 0 62px;
+
+    p {
+      position: relative;
+      top: auto;
+      left: 5%; // 文のまん中を雲の 55% の位置に（もとの left: 55% と同じ見た目）
+      transform: none;
+      width: min(255px, 62%);
+      margin: 0 auto;
+    }
+  }
+
+  .play-slider__bubble--width {
+    width: min(447px, 100%);
+
+    p {
+      width: min(255px, 62%);
+    }
+  }
+
+  html[lang^="en"] .play-slider__bubble p {
+    font-size: 1.3rem;
+    line-height: 1.6;
+  }
+}
