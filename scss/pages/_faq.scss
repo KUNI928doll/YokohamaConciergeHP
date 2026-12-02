@@ -20,16 +20,23 @@
   background-image: url(../images/faq/faq-bg-pattern.png);
   background-repeat: repeat;
   background-size: 41px 45px;
+  // 欄の上下のふちが小数点のピクセル位置になると、青い模様のタイルがふちの1行ににじんで細い水色の線に見えるので、
+  // 上下 2px を見えなくする（そこは上下の白い波の白と同じなので、見た目は変わらない）
+  -webkit-mask-image: linear-gradient(transparent 0, transparent 2px, #000 2px, #000 calc(100% - 2px), transparent calc(100% - 2px));
+  mask-image: linear-gradient(transparent 0, transparent 2px, #000 2px, #000 calc(100% - 2px), transparent calc(100% - 2px));
 
+  // 上下の白い波。波の画像は白い帯の部分が 0.5px しかなく、くぼみの青がふちまで届いて
+  // 細い青い線に見えるので、ふち側に 2px の白い帯を足し、1px はみ出させてすき間もなくす
   &::before {
     content: "";
     position: absolute;
-    top: 0;
+    top: -1px;
     left: 0;
     width: 100%;
-    height: 36px;
-    background: url(../images/faq/faq-bg-wave.png) repeat-x center center;
-    background-size: 275px 36px;
+    height: 37px;
+    background:
+      linear-gradient(#fff, #fff) no-repeat center top / 100% 3px,
+      url(../images/faq/faq-bg-wave.png) repeat-x center bottom / 275px 36px;
     z-index: 1;
     pointer-events: none;
   }
@@ -37,13 +44,14 @@
   &::after {
     content: "";
     position: absolute;
-    bottom: 0;
+    bottom: -1px;
     left: 0;
     width: 100%;
-    height: 36px;
-    background: url(../images/faq/faq-bg-wave.png) repeat-x center center;
-    background-size: 275px 36px;
-    transform: scaleY(-1); // 下側は上下反転
+    height: 37px;
+    background:
+      linear-gradient(#fff, #fff) no-repeat center top / 100% 3px,
+      url(../images/faq/faq-bg-wave.png) repeat-x center bottom / 275px 36px;
+    transform: scaleY(-1); // 下側は上下反転（上の 3px の白い帯が、反転して下のふちに来る）
     z-index: 1;
     pointer-events: none;
   }
@@ -398,11 +406,26 @@
   aspect-ratio: 387 /269;
   width:min(387px,28vw);
   position: absolute;
-  bottom:0;
+  bottom: -12px; // 雲の絵のいちばん下 2.6% は透明で、下に青が細く見えるので、少し下げて欄のふちの外に出す
   right: 0;
   z-index: 2;
   animation: cloudFloat 6s ease-in-out infinite;
   max-width: 100%;
+
+  // 雲の絵の右はしは、白い部分（絵の高さの 82.3%〜97.4%）がまっすぐ切れていて、本来は画面の右はしの外に隠れる作り。
+  // 広い画面では雲を 1366px の枠にそろえたので切れ目が見えてしまう。白い部分を画面の右はしまでのばしてつなぐ
+  // （はみ出した分は .faq の overflow: hidden で切れる）
+  @media (min-width: 1367px) {
+    &::after {
+      content: "";
+      position: absolute;
+      left: calc(100% - 2px);
+      top: 82.3%;
+      bottom: 2.6%;
+      width: 100vw;
+      background: #fff;
+    }
+  }
 
   @include mq($until: mid-pc) {
     right:80px;

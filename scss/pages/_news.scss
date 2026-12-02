@@ -65,6 +65,11 @@
     width: min(276px,20.24944974%);
     opacity: 0.9;
     @include deco-frame(right, 40px); // 広い画面では 1366px の枠のはしにそろえる
+    // 背景の波は広い画面ほど深くなる（約1784pxより広いと 11.784vw）。旗が上の灰色の波にかからないよう、
+    // 深くなった分だけ下げる（1784px 以下は 0px で今のまま）
+    @media (min-width: 1025px) {
+      top: calc(190px + max(0px, 11.784vw - 210px));
+    }
 
     @include mq(tab) {
       top: 170px;
