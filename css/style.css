@@ -3218,7 +3218,7 @@ img {
 }
 @media (min-width: 769px) and (max-width: 1200px) {
   .header-pyoko .character {
-    --y: calc(20px + (clamp(160px, 26vw, 230px) - clamp(130px, calc(25vw - 64px), 275px)) * 0.9);
+    --y: calc(50px + (clamp(160px, 26vw, 230px) - clamp(130px, calc(25vw - 64px), 275px)) * 0.9);
   }
 }
 @media (min-width: 1201px) and (max-width: 1365px) {

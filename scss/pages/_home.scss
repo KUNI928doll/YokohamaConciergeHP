@@ -618,9 +618,11 @@ img {
   }
 }
 
+// 769〜1200px はさらに 30px 下げて、カモメの足もとの波線を写真の下の端から離す
+// （写真のまっすぐな端が波線のすぐ上に重なって、線が2本あるように見えるため）
 @media (min-width: 769px) and (max-width: 1200px) {
   .header-pyoko .character {
-    --y: calc(20px + (clamp(160px, 26vw, 230px) - clamp(130px, calc(25vw - 64px), 275px)) * 0.9);
+    --y: calc(50px + (clamp(160px, 26vw, 230px) - clamp(130px, calc(25vw - 64px), 275px)) * 0.9);
   }
 }
 
