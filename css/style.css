@@ -3513,7 +3513,7 @@ img {
   background: url("../images/features/features_before.png") no-repeat center top;
   background-size: 100% 100%;
   position: absolute;
-  top: 5px;
+  top: 0;
   left: 0;
   right: 0;
 }
