@@ -361,10 +361,12 @@
 
 // 1023px以下：白い箱の横に吹き出しとカモメを置く余白が無く、ボタンに重なるため、
 // 吹き出しとカモメを小さくして箱の下に置き、そのぶん箱の下の余白を広げる
+// 雲の絵は画像のふちに透明な余白があるので、文の幅は雲の画像の 2/3 にとどめる
+// （180px・文の幅 76% では、英語の「I hope you enjoy Yokohama!」が雲の外へはみ出していた）
 @media (max-width: 1023px) {
   .contact {
     .contact__decos {
-      width: 180px;
+      width: 220px;
       bottom: 89px;
       right: 16px;
     }
@@ -374,8 +376,8 @@
     }
 
     .speech-bubble-text--contact {
-      width: 76%;
-      font-size: 1rem;
+      width: 66%;
+      font-size: 1.1rem;
       line-height: 1.4;
     }
 

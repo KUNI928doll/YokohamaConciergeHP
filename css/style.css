@@ -6956,7 +6956,7 @@ img {
 
 @media (max-width: 1023px) {
   .contact .contact__decos {
-    width: 180px;
+    width: 220px;
     bottom: 89px;
     right: 16px;
   }
@@ -6964,8 +6964,8 @@ img {
     margin-bottom: 5px;
   }
   .contact .speech-bubble-text--contact {
-    width: 76%;
-    font-size: 1rem;
+    width: 66%;
+    font-size: 1.1rem;
     line-height: 1.4;
   }
   .contact .character--contact {
