@@ -15,12 +15,11 @@
 }
 
 .inner-nav .inner-nav__list {
-    max-width: 800px;
+    max-width: 900px;
     margin: 0 auto;
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-wrap: nowrap;
 }
 
 .inner-nav .inner-nav__list::-webkit-scrollbar {
@@ -32,10 +31,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 25px;
+    // 6つの幅をそろえ（文字の長さで幅が変わらないように）、アイコンと文字を上でそろえる
+    flex: 1 1 0;
+    min-width: 0;
+    align-items: flex-start;
+    padding: 0 8px;
     border-right: 1px solid #d4d9e1;
     z-index: 1;
-    flex-shrink: 0;
 
     &--has-sub {
         position: relative;
@@ -76,8 +78,10 @@
 
 .inner-nav__item a img,
 .inner-nav__item .inner-nav__trigger img {
+    // 元の画像の縦横比がばらばらなので、30px の四角に収めて文字の高さをそろえる
     width: 30px;
-    height: auto;
+    height: 30px;
+    object-fit: contain;
     opacity: 0.85;
 }
 
@@ -195,7 +199,7 @@ html[lang="en-GB"] {
     }
 
     .inner-nav__item {
-        padding: 0 15px;
+        padding: 0 8px;
     }
 }
 

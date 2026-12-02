@@ -763,12 +763,11 @@ a {
 }
 
 .inner-nav .inner-nav__list {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
 }
 
 .inner-nav .inner-nav__list::-webkit-scrollbar {
@@ -780,10 +779,12 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 25px;
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: flex-start;
+  padding: 0 8px;
   border-right: 1px solid #d4d9e1;
   z-index: 1;
-  flex-shrink: 0;
 }
 .inner-nav__item--has-sub {
   position: relative;
@@ -823,7 +824,8 @@ a {
 .inner-nav__item a img,
 .inner-nav__item .inner-nav__trigger img {
   width: 30px;
-  height: auto;
+  height: 30px;
+  object-fit: contain;
   opacity: 0.85;
 }
 
@@ -939,7 +941,7 @@ html[lang=en-GB] .inner-nav__item .inner-nav__trigger {
 html[lang=en] .inner-nav__item,
 html[lang=en-US] .inner-nav__item,
 html[lang=en-GB] .inner-nav__item {
-  padding: 0 15px;
+  padding: 0 8px;
 }
 
 .search-area--service {
