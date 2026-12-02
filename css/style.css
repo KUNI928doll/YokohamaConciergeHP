@@ -2803,11 +2803,6 @@ body.spmenu-open .header__toggle {
     right: calc((100% - 1366px) / 2 + 2px);
   }
 }
-@media (min-width: 1367px) {
-  .hero__fx-item--r3 {
-    bottom: -345px;
-  }
-}
 @media (max-width: 1200px) {
   .hero__fx-item--r3 {
     bottom: -60%;
@@ -2818,6 +2813,12 @@ body.spmenu-open .header__toggle {
   .hero__fx-item--r3 {
     right: 0;
     bottom: -67%;
+  }
+}
+@media (min-width: 1025px) {
+  .hero__fx-item--r3 {
+    width: 220px;
+    bottom: -466px;
   }
 }
 .hero__content {

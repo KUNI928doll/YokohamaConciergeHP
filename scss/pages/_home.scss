@@ -116,10 +116,6 @@
       width: clamp(200px, calc(159.4173px + 10.8221 * 1vw), 304px);
       z-index: 10;
       @include deco-frame(right, 2px); // 写真の外（下の欄）に出る花火。広い画面では 1366px の枠にそろえる
-      // 縦の位置も 1366px のときの値（-50% = -345px）で止める
-      @media (min-width: 1367px) {
-        bottom: -345px;
-      }
 
       @include mq($until: mid-pc) {
         bottom: -60%;
@@ -129,6 +125,13 @@
       @include mq($until: sp-large) {
         right: 0;
         bottom: -67%;
+      }
+
+      // 1025px 以上：大きいままだと写真下のメニューと「最新情報」の帯（「一覧→」の文字）にまたがって重なるので、
+      // 左下の花火と同じ幅 220px にして、帯の下（左下の花火と同じくらいの高さ）に置く
+      @media (min-width: 1025px) {
+        width: 220px;
+        bottom: -466px;
       }
     }
   }
