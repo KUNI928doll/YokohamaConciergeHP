@@ -319,7 +319,7 @@
   position: absolute;
   right: 0;
   top: 0;
-  z-index: 20;
+  z-index: 0; // 上はしの白い波（.faq::before の z-index: 1）の後ろに回して、線が波の上にはみ出さないようにする
   @include mq($until: sp-large) {
     display: none;
   }
