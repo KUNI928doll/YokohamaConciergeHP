@@ -454,7 +454,7 @@
       }
 
       .spmenu__close-text {
-        font-size: 1rem;
+        font-size: 1.2rem; // 12px より小さくしない（品質チェック 261202 B17）
         font-weight: 600;
       }
     }

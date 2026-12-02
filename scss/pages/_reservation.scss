@@ -176,7 +176,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
+    font-size: 1.2rem; // 12px より小さくしない（品質チェック 261202 B17）
     font-weight: 700;
     color: var(--color-bg);
     background: var(--color-accent);
@@ -367,7 +367,7 @@
 
   &__action-note {
     color: #e00;
-    font-size: 0.875rem;
+    font-size: 1.4rem; // 0.875rem（8.75px）は小さすぎて読めない（品質チェック 261202 B17）
     line-height: 1.6;
     margin-bottom: 0;
   }
