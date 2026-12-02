@@ -209,5 +209,19 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   });
+
+  // Esc キーで言語の一覧を閉じる
+  // キーボード（Enter）で開くと TranslatePress がフォーカスを一覧の中へ移し、そこで Esc を押しても閉じなかった。
+  // 言語のボタンにフォーカスを戻してから、TranslatePress 自身の Esc の処理で閉じる（自分で閉じると、次に開けなくなる）
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.header__language-wrapper.lang-switch').forEach((languageToggle) => {
+      languageToggle.classList.remove('is-open');
+      const trigger = languageToggle.querySelector('[role="button"][aria-expanded="true"]');
+      if (!trigger || event.target === trigger) return;
+      trigger.focus();
+      trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    });
+  });
 });
 
