@@ -7,7 +7,9 @@
   // padding: clamp(80px, 8vw, 140px) 0;
   // 波画像（::before/::after）の高さと完全に一致させるため % を使う。
   // 100vw はスクロールバー幅を含むぶん padding が大きくなり、継ぎ目に隙間（白い線）が出る
-  padding-block: calc((38 / 1387) * 100%);
+  // 1387px より広い画面では波を高くしない（波の絵の元の高さ 38px で止める）。
+  // 波（::before / ::after）の max-height と同じ値にして、継ぎ目に隙間を出さない
+  padding-block: min(38px, calc((38 / 1387) * 100%));
   text-align: center;
   overflow: visible;
   width: 100%;
@@ -18,8 +20,10 @@
     content: "";
     width: 100%;
     aspect-ratio: 1387 / 38;
-    background: url("../images/features/features_before.png") repeat-x center top;
-    background-size: auto 100%;
+    max-height: 38px;
+    background: url("../images/features/features_before.png") no-repeat center top;
+    // 波の絵は横につなぐと継ぎ目に段差が出るので、1枚を横いっぱいにのばす（高さは max-height で 38px まで）
+    background-size: 100% 100%;
     position: absolute;
     top: 5px;
     left: 0;
@@ -31,8 +35,10 @@
     content: "";
     width: 100%;
     aspect-ratio: 1387 / 38;
-    background: url("../images/features/features_after.png") repeat-x center bottom;
-    background-size: auto 100%;
+    max-height: 38px;
+    background: url("../images/features/features_after.png") no-repeat center bottom;
+    // 波の絵は横につなぐと継ぎ目に段差が出るので、1枚を横いっぱいにのばす（高さは max-height で 38px まで）
+    background-size: 100% 100%;
     position: absolute;
     bottom: 0px;
     left: 0;

@@ -3499,7 +3499,7 @@ img {
 
 .features {
   position: relative;
-  padding-block: 2.7397260274%;
+  padding-block: min(38px, 2.7397260274%);
   text-align: center;
   overflow: visible;
   width: 100%;
@@ -3509,8 +3509,9 @@ img {
   content: "";
   width: 100%;
   aspect-ratio: 1387/38;
-  background: url("../images/features/features_before.png") repeat-x center top;
-  background-size: auto 100%;
+  max-height: 38px;
+  background: url("../images/features/features_before.png") no-repeat center top;
+  background-size: 100% 100%;
   position: absolute;
   top: 5px;
   left: 0;
@@ -3523,8 +3524,9 @@ img {
   content: "";
   width: 100%;
   aspect-ratio: 1387/38;
-  background: url("../images/features/features_after.png") repeat-x center bottom;
-  background-size: auto 100%;
+  max-height: 38px;
+  background: url("../images/features/features_after.png") no-repeat center bottom;
+  background-size: 100% 100%;
   position: absolute;
   bottom: 0px;
   left: 0;
