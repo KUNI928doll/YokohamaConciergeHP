@@ -1303,6 +1303,13 @@
     padding: 150px 0;
     position: relative;
 
+    // 背景画像（2048×1758）は上下のはし（高さの約3%）だけに波があり、中は単色の青。
+    // cover だと約1700pxより広い画面で画像が欄より高くなり、上下が切れて波が消えるので、
+    // そのときは欄の幅と高さにぴったり合わせる（中は単色なので、たてに縮んでも見た目は変わらない）
+    @media (min-width: 1700px) {
+        background-size: 100% 100%;
+    }
+
     @include mq($until: sp-large) {
     padding: 80px 0; // 上下の余白を少し減らして見やすく
     background-size: cover;

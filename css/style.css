@@ -10617,6 +10617,11 @@ img {
   padding: 150px 0;
   position: relative;
 }
+@media (min-width: 1700px) {
+  .guide-flow {
+    background-size: 100% 100%;
+  }
+}
 @media (max-width: 768px) {
   .guide-flow {
     padding: 80px 0;
