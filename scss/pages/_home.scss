@@ -143,6 +143,10 @@
     font-size: clamp(14px, calc(11.6587px + 0.6243 * 1vw), 20px);
     margin-top: -10px;
 
+    // 1366px より広い画面でも写真と同じ割合で大きくする（1366px で 20px → 1920px で約 28px）
+    @media (min-width: 1367px) {
+      font-size: clamp(20px, 1.4641vw, 28px);
+    }
   }
 
   &__title {
@@ -150,6 +154,11 @@
     font-family: var(--font-sub);
     font-weight: normal;
     letter-spacing: -3px;
+
+    // 1366px より広い画面でも写真と同じ割合で大きくする（1366px で 54px → 1821px 以上で 72px）
+    @media (min-width: 1367px) {
+      font-size: clamp(54px, 3.9531vw, 72px);
+    }
   }
 
   &__subt

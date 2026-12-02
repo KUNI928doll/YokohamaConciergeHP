@@ -2802,11 +2802,21 @@ body.spmenu-open .header__toggle {
   font-size: clamp(14px, 11.6587px + 0.6243vw, 20px);
   margin-top: -10px;
 }
+@media (min-width: 1367px) {
+  .hero__catch {
+    font-size: clamp(20px, 1.4641vw, 28px);
+  }
+}
 .hero__title {
   font-size: clamp(24px, 12.2934px + 3.1217vw, 54px);
   font-family: var(--font-sub);
   font-weight: normal;
   letter-spacing: -3px;
+}
+@media (min-width: 1367px) {
+  .hero__title {
+    font-size: clamp(54px, 3.9531vw, 72px);
+  }
 }
 .hero__subt itle {
   font-size: clamp(20px, 20px + 16 * (100vw - 375px) / 961, 36px);
