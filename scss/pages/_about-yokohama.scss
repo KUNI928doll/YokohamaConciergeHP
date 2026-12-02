@@ -316,6 +316,10 @@
   align-items: flex-start;
   gap: 96px;
   flex-wrap: wrap;
+  // カモメと吹き出し（左の列）とエリアボタン（右の列）の2列。画面いっぱいの幅だと、広い画面でカモメが中身の幅の外（左）へ
+  // 寄っていくので、ほかの飾りと同じく 1366px で止めて真ん中に置く（1366px 以下は今のまま）
+  max-width: 1366px;
+  margin-inline: auto;
 
   @include mq($until: mid-pc) {
     align-items: center;
