@@ -150,15 +150,10 @@
   }
 
   &__title {
-    font-size: clamp(24px, calc(12.2934px + 3.1217 * 1vw), 54px);
+    font-size: var(--font-size-hero); // 24 → 54px、1366px より広い画面では 1920px で 72px（_variables.scss）
     font-family: var(--font-sub);
     font-weight: normal;
     letter-spacing: -3px;
-
-    // 1366px より広い画面でも写真と同じ割合で大きくする（1366px で 54px → 1821px 以上で 72px）
-    @media (min-width: 1367px) {
-      font-size: clamp(54px, 3.9531vw, 72px);
-    }
   }
 
   &__subt
