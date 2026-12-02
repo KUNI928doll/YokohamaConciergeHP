@@ -6956,6 +6956,10 @@ img {
   flex-shrink: 0;
 }
 
+body :has(+ .contact--bottom) {
+  padding-bottom: calc(clamp(130px, 18.10576222vw, 150px) + 30px);
+}
+
 @media (max-width: 1023px) {
   .contact .contact__decos {
     width: 220px;
