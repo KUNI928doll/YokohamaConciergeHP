@@ -24,10 +24,11 @@
   --font-size-hero: clamp(24px, calc(12.2934px + 3.1217vw), 54px);   // FVの見出し：24 → 54px
   --font-size-hero-sub: clamp(14px, calc(11.6587px + 0.6243vw), 20px); // FVの小見出し：14 → 20px
 
-  // FVの見出し・小見出しは 1366px より広い画面でも写真と同じ割合で大きくする（1920px で 72px・28px）
+  // FVの見出し・小見出しは 1366px より広い画面でも写真と同じ割合で大きくする
+  // （1920px で 76px・28px、2560px で 101px・37px。4K など極端に広い画面のためだけに 120px・44px で止める）
   @media (min-width: 1367px) {
-    --font-size-hero: clamp(54px, 3.9531vw, 72px);
-    --font-size-hero-sub: clamp(20px, 1.4641vw, 28px);
+    --font-size-hero: clamp(54px, 3.9531vw, 120px);
+    --font-size-hero-sub: clamp(20px, 1.4641vw, 44px);
   }
 }
 

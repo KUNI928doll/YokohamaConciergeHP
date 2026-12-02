@@ -24,8 +24,8 @@
 }
 @media (min-width: 1367px) {
   :root {
-    --font-size-hero: clamp(54px, 3.9531vw, 72px);
-    --font-size-hero-sub: clamp(20px, 1.4641vw, 28px);
+    --font-size-hero: clamp(54px, 3.9531vw, 120px);
+    --font-size-hero-sub: clamp(20px, 1.4641vw, 44px);
   }
 }
 
