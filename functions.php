@@ -602,7 +602,7 @@ function yokohama_concierge_enqueue_scripts() {
             'yokohama-service-reserve',
             get_template_directory_uri() . '/js/service-reserve.js',
             array('jquery', 'slick-carousel'),
-            '1.0.0',
+            filemtime(get_template_directory() . '/js/service-reserve.js'),
             true
         );
     }

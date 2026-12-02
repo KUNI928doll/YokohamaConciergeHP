@@ -1079,8 +1079,10 @@ button {
 // 1201px 以上では「遊ぶ」の灰色の箱の下のふちに、料金表の灰色の見出しがすき間なくくっついて、ひとつの形に見えるので、
 // 1200px 以下（すき間 60px）と同じだけ空ける
 .reserve-guide-fee {
+  // 1201px 以上は「あそぶ」の灰色の箱が絶対配置で、下の料金表を押し下げない。
+  // 箱の高さはいちばん長い吹き出し（英語の人力車）で決まるので、その分を空ける（英語で 60px あく）
   @media (min-width: 1201px) {
-    padding-top: 60px;
+    padding-top: 165px;
   }
 }
 
@@ -1117,14 +1119,16 @@ button {
   .play-slider__bubble {
     width: min(407px, 100%);
     background-size: 100% 100%;
-    padding: 90px 0 62px;
+    // スライドを3枚（1200px 以下は2枚）まるごと見せるので雲が細い。
+    // 雲のふちのでこぼこに文がかからないよう、文の幅をせまくして雲のまん中に置き、下を広く空ける
+    padding: 90px 0 95px;
 
     p {
       position: relative;
       top: auto;
-      left: 5%; // 文のまん中を雲の 55% の位置に（もとの left: 55% と同じ見た目）
+      left: 2%;
       transform: none;
-      width: min(255px, 62%);
+      width: min(240px, 58%);
       margin: 0 auto;
     }
   }
@@ -1133,7 +1137,7 @@ button {
     width: min(447px, 100%);
 
     p {
-      width: min(255px, 62%);
+      width: min(240px, 58%);
     }
   }
 
@@ -1143,22 +1147,8 @@ button {
   }
 }
 
-// 769〜1200px：スライドがせまく雲が細長くなり、雲の下のすぼまった所で文がはみ出していた
-// → 文の幅をせまくして雲のまん中に置き、下の余白を広げる。あそぶの見出しまわりは文の長さで高さをのばす
+// 769〜1200px：あそぶの見出しまわりは文の長さで高さをのばす
 @media (min-width: 769px) and (max-width: 1200px) {
-  .play-slider__bubble {
-    padding-bottom: 95px;
-
-    p {
-      left: 2%;
-      width: min(240px, 58%);
-    }
-  }
-
-  .play-slider__bubble--width p {
-    width: min(240px, 58%);
-  }
-
   .category--play .category__circle {
     height: auto;
     min-height: 200px;

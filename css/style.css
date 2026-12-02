@@ -12794,7 +12794,7 @@ button {
 
 @media (min-width: 1201px) {
   .reserve-guide-fee {
-    padding-top: 60px;
+    padding-top: 165px;
   }
 }
 
@@ -12818,21 +12818,21 @@ button {
   .play-slider__bubble {
     width: min(407px, 100%);
     background-size: 100% 100%;
-    padding: 90px 0 62px;
+    padding: 90px 0 95px;
   }
   .play-slider__bubble p {
     position: relative;
     top: auto;
-    left: 5%;
+    left: 2%;
     transform: none;
-    width: min(255px, 62%);
+    width: min(240px, 58%);
     margin: 0 auto;
   }
   .play-slider__bubble--width {
     width: min(447px, 100%);
   }
   .play-slider__bubble--width p {
-    width: min(255px, 62%);
+    width: min(240px, 58%);
   }
   html[lang^=en] .play-slider__bubble p {
     font-size: 1.3rem;
@@ -12840,16 +12840,6 @@ button {
   }
 }
 @media (min-width: 769px) and (max-width: 1200px) {
-  .play-slider__bubble {
-    padding-bottom: 95px;
-  }
-  .play-slider__bubble p {
-    left: 2%;
-    width: min(240px, 58%);
-  }
-  .play-slider__bubble--width p {
-    width: min(240px, 58%);
-  }
   .category--play .category__circle {
     height: auto;
     min-height: 200px;
