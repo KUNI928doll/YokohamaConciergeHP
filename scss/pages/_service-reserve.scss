@@ -889,7 +889,7 @@ button {
   color:#0D3063;
   width: 275px;
   display: inline-block;
-  padding-right: 16px;
+  padding-right: 26px;
   position: relative;
 
   @include mq($until: sp-large) {
@@ -1140,5 +1140,27 @@ button {
   html[lang^="en"] .play-slider__bubble p {
     font-size: 1.3rem;
     line-height: 1.6;
+  }
+}
+
+// 769〜1200px：スライドがせまく雲が細長くなり、雲の下のすぼまった所で文がはみ出していた
+// → 文の幅をせまくして雲のまん中に置き、下の余白を広げる。あそぶの見出しまわりは文の長さで高さをのばす
+@media (min-width: 769px) and (max-width: 1200px) {
+  .play-slider__bubble {
+    padding-bottom: 95px;
+
+    p {
+      left: 2%;
+      width: min(240px, 58%);
+    }
+  }
+
+  .play-slider__bubble--width p {
+    width: min(240px, 58%);
+  }
+
+  .category--play .category__circle {
+    height: auto;
+    min-height: 200px;
   }
 }
