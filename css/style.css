@@ -6516,6 +6516,11 @@ img {
   right: 78%;
   width: 170px;
 }
+@media (min-width: 1367px) {
+  .about-yokohama__food:nth-child(1) {
+    right: calc((100% - 1366px) / 2 + 1065.48px);
+  }
+}
 .about-yokohama__food:nth-child(2) {
   position: absolute;
   transition-delay: 0.2s;
@@ -6524,11 +6529,21 @@ img {
   width: 142px;
   height: 142px;
 }
+@media (min-width: 1367px) {
+  .about-yokohama__food:nth-child(2) {
+    right: calc((100% - 1366px) / 2 + 874.24px);
+  }
+}
 .about-yokohama__food:nth-child(3) {
   position: absolute;
   transition-delay: 0.4s;
   bottom: 108px;
   right: 10px;
+}
+@media (min-width: 1367px) {
+  .about-yokohama__food:nth-child(3) {
+    right: calc((100% - 1366px) / 2 + 10px);
+  }
 }
 .about-yokohama__food.is-visible {
   opacity: 1;
@@ -6545,6 +6560,13 @@ img {
   top: -50px;
   left: 33%;
   width: 58px;
+}
+@media (min-width: 1367px) {
+  .about-yokohama__seagull-bottom {
+    left: calc((100% - 1366px) / 2 + 450.78px);
+  }
+}
+.about-yokohama__seagull-bottom {
   z-index: 9999;
   transform-origin: center center;
   animation: seagull-fly 8s ease-in-out infinite alternate;
@@ -6561,6 +6583,11 @@ img {
   top: -200px;
   width: 230px;
   z-index: 20;
+}
+@media (min-width: 1367px) {
+  .about-yokohama__line-left {
+    left: calc((100% - 1366px) / 2 + 177.58px);
+  }
 }
 @media (max-width: 1200px) {
   .about-yokohama__line-left {

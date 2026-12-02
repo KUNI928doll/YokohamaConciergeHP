@@ -511,6 +511,7 @@
     top: 73%;
     right: 78%;
     width: 170px;
+    @include deco-frame(right, 1065.48px); // 広い画面では 1366px の枠にそろえる（78% の残り = 1065.48px）
   }
 
   &:nth-child(2) {
@@ -520,6 +521,7 @@
     right: 64%;
     width: 142px;
     height: 142px;
+    @include deco-frame(right, 874.24px); // 広い画面では 1366px の枠にそろえる（64% の残り = 874.24px）
   }
 
   &:nth-child(3) {
@@ -527,6 +529,7 @@
     transition-delay: 0.4s;
     bottom: 108px;
     right: 10px;
+    @include deco-frame(right, 10px); // 広い画面では 1366px の枠にそろえる
   }
 
   &.is-visible {
@@ -544,6 +547,7 @@
   top: -50px;
   left: 33%;
   width: 58px;
+  @include deco-frame(left, 450.78px); // 曲線と一緒に 1366px の枠にそろえる（33% = 450.78px）
   z-index: 9999;
   transform-origin: center center;
   animation: seagull-fly 8s ease-in-out infinite alternate;
@@ -559,6 +563,7 @@
   top: -200px;
   width: 230px;
   z-index: 20;
+  @include deco-frame(left, 177.58px); // 広い画面では 1366px の枠にそろえる（13% = 177.58px）
 
   @include mq($until: mid-pc) {
     display: none;
