@@ -12853,6 +12853,39 @@ button {
     min-height: 200px;
   }
 }
+@media (max-width: 768px) {
+  .category__box {
+    padding-inline: 12px;
+  }
+  .category__box .container {
+    padding-inline: 0;
+  }
+  .play-slider__bubble,
+  .play-slider__bubble--width {
+    background-size: 100% 100%;
+    min-height: 0;
+    padding: 100px 0;
+  }
+  .play-slider__bubble p,
+  .play-slider__bubble--width p {
+    position: relative;
+    top: auto;
+    left: 3%;
+    transform: none;
+    width: 54%;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 480px) {
+  .play-slider__bubble,
+  .play-slider__bubble--width {
+    padding: 120px 0;
+  }
+  .play-slider__bubble p,
+  .play-slider__bubble--width p {
+    width: 48%;
+  }
+}
 .privacy-page {
   padding: 120px 20px 150px;
   background: #f9fafb;

@@ -1164,3 +1164,43 @@ button {
     min-height: 200px;
   }
 }
+
+// 768px 以下：雲の大きさが決まっていて（contain）、英語など長い文が雲の下からはみ出していた
+// → 769px 以上と同じく、文をふつうに並べて雲の絵を文の長さに合わせて縦にのばす
+//   あわせて灰色の箱の内側の余白を減らし、スマホでも雲の幅を広く取る
+@include mq($until: sp-large) {
+  .category__box {
+    padding-inline: 12px;
+  }
+
+  .category__box .container {
+    padding-inline: 0;
+  }
+
+  .play-slider__bubble,
+  .play-slider__bubble--width {
+    background-size: 100% 100%;
+    min-height: 0;
+    padding: 100px 0;
+
+    p {
+      position: relative;
+      top: auto;
+      left: 3%;
+      transform: none;
+      width: 54%;
+      margin: 0 auto;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .play-slider__bubble,
+  .play-slider__bubble--width {
+    padding: 120px 0;
+
+    p {
+      width: 48%;
+    }
+  }
+}
