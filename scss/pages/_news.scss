@@ -6,6 +6,11 @@
   position: relative;
   background: url("../images/news/wave-bg.png") repeat center top;
   background-size: cover;
+  // 背景画像の上のふちは透明な波（いちばん深いところで画像の高さの 321px）。cover で横に引き伸ばされると
+  // 波が深くなり、約2190pxより広い画面では白い見出し「お知らせ・イベント」が上の欄の灰色に乗って読めなくなるため、
+  // 透明な波が 230px より深くならないよう、広い画面のときだけ画像を上へずらす
+  // （11.784vw = 321px ÷ 画像の幅 2724px。約1950px 以下はずらさない）
+  background-position-y: min(0px, calc(230px - 11.784vw));
   width: 100%;
   margin-top: -80px; // 上に移動
   padding-bottom: 110px;

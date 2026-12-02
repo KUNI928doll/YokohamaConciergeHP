@@ -5086,6 +5086,7 @@ img {
   position: relative;
   background: url("../images/news/wave-bg.png") repeat center top;
   background-size: cover;
+  background-position-y: min(0px, 230px - 11.784vw);
   width: 100%;
   margin-top: -80px;
   padding-bottom: 110px;
