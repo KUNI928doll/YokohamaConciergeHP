@@ -196,7 +196,7 @@ get_header();
                                             <p>日本の伝統衣装「着物」をプロの着付けで気軽に体験できます。街歩きや写真撮影にもぴったりです。</p>
                                         </div>
                                         <div class="play-slider__links">
-                                            <a href="https://vasara-h.co.jp/shop/detail.html?id=25" target="_blank" rel="noopener noreferrer">横浜着物レンタル バサラホール<span class="br">ディングス　みなとみらい店</span></a>
+                                            <a href="https://vasara-h.co.jp/shop/detail.html?id=25" target="_blank" rel="noopener noreferrer">横浜着物レンタル<span class="br">バサラホールディングス　みなとみらい店</span></a>
                                         </div>
                                     </div>
                                 </div>
@@ -212,7 +212,7 @@ get_header();
                                             </p>
                                         </div>
                                         <div class="play-slider__links">
-                                            <a href="http://www.yokohama-jinrikisha.com/rickshaw/" target="_blank" rel="noopener noreferrer">人力車　株式会社横浜おもてなし<span class="br">家</span></a>
+                                            <a href="http://www.yokohama-jinrikisha.com/rickshaw/" target="_blank" rel="noopener noreferrer">人力車<span class="br">株式会社横浜おもてなし家</span></a>
                                         </div>
                                     </div>
                                 </div>
@@ -260,7 +260,7 @@ get_header();
                                             </p>
                                         </div>
                                         <div class="play-slider__links">
-                                            <a href="https://yokohama-cruising.jp/" target="_blank" rel="noopener noreferrer">マリーンルージュクルーズ船 Y <span class="br">Cruise株式会社</span></a>
+                                            <a href="https://yokohama-cruising.jp/" target="_blank" rel="noopener noreferrer">マリーンルージュクルーズ船<span class="br">Y Cruise株式会社</span></a>
                                         </div>
                                     </div>
                                 </div>
