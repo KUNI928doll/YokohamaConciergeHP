@@ -12,6 +12,36 @@
   // 真ん中の透明部分が 120px より深くならないよう、広い画面のときだけ画像を上へずらす
   // （5.0327vw = 画像の透明部分の深さ 77px ÷ 画像の幅 1530px。2384px 以下はずらさない）
   background-position-y: min(0px, calc(120px - 5.0327vw));
+
+  // 画像は横 1530px。1920px より広い画面では、それ以上大きくすると引き伸ばされてぼやけるので、
+  // くっきりした写真は 1920px の大きさで止めて真ん中に置き（::after）、
+  // 左右のあまりには同じ写真をぼかして敷く（::before）。写真のはしは少しずつ透明にして、ぼかしになじませる
+  @media (min-width: 1921px) {
+    background: none;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: url("../images/contact/contact-bg.png") no-repeat;
+    }
+
+    &::before {
+      background-size: cover;
+      background-position: center min(0px, calc(120px - 5.0327vw)); // 上の透明部分が見出しにかからないように（上の説明と同じ）
+      filter: blur(16px);
+      transform: scale(1.04); // ぼかしで画面のはしが薄くならないよう少し大きく
+    }
+
+    &::after {
+      background-size: 1920px auto;
+      background-position: center top;
+      mask-image: linear-gradient(to right, transparent calc(50% - 960px), #000 calc(50% - 680px), #000 calc(50% + 680px), transparent calc(50% + 960px));
+    }
+  }
   margin-top: clamp(-150px, -18.10576222vw, -130px);
   margin-bottom: clamp(-200px, -15vw, -150px);
   z-index: 99;

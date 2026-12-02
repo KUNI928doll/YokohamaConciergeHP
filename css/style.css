@@ -6517,6 +6517,32 @@ img {
   background: url("../images/contact/contact-bg.png") no-repeat center top;
   background-size: cover;
   background-position-y: min(0px, 120px - 5.0327vw);
+}
+@media (min-width: 1921px) {
+  .contact {
+    background: none;
+  }
+  .contact::before, .contact::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("../images/contact/contact-bg.png") no-repeat;
+  }
+  .contact::before {
+    background-size: cover;
+    background-position: center min(0px, 120px - 5.0327vw);
+    filter: blur(16px);
+    transform: scale(1.04);
+  }
+  .contact::after {
+    background-size: 1920px auto;
+    background-position: center top;
+    mask-image: linear-gradient(to right, transparent calc(50% - 960px), #000 calc(50% - 680px), #000 calc(50% + 680px), transparent calc(50% + 960px));
+  }
+}
+.contact {
   margin-top: clamp(-150px, -18.10576222vw, -130px);
   margin-bottom: clamp(-200px, -15vw, -150px);
   z-index: 99;
