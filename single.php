@@ -24,7 +24,7 @@ get_header();
                     <a href="<?php echo esc_url(home_url('/')); ?>">ホーム</a>
                 </li>
                 <li class="breadcrumb__item">
-                    <a href="<?php echo esc_url(home_url('/news/')); ?>">お知らせ・イベント</a>
+                    <a href="<?php echo esc_url(get_permalink(get_option('page_for_posts'))); ?>"><?php echo esc_html(get_the_title(get_option('page_for_posts'))); ?></a>
                 </li>
                 <li class="breadcrumb__item"><?php the_title(); ?></li>
             </ul>

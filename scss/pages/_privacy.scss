@@ -12,6 +12,24 @@
   }
 }
 
+// 利用規約などのパンくずは、上の検索欄の灰色の飾りのすぐ下に来るので、上を少し空ける
+.breadcrumb:has(+ .privacy-page) {
+  padding-top: 64px;
+
+  @include mq($until: sp-large) {
+    padding-top: 44px;
+  }
+}
+
+// パンくずを上に置いたときは、パンくずの余白があるぶん上の空きを詰める
+.breadcrumb + .privacy-page {
+  padding-top: 60px;
+
+  @include mq($until: sp-large) {
+    padding-top: 40px;
+  }
+}
+
 .privacy-page__inner {
   max-width: 900px;
   margin: 0 auto;

@@ -12890,6 +12890,24 @@ button {
   }
 }
 
+.breadcrumb:has(+ .privacy-page) {
+  padding-top: 64px;
+}
+@media (max-width: 768px) {
+  .breadcrumb:has(+ .privacy-page) {
+    padding-top: 44px;
+  }
+}
+
+.breadcrumb + .privacy-page {
+  padding-top: 60px;
+}
+@media (max-width: 768px) {
+  .breadcrumb + .privacy-page {
+    padding-top: 40px;
+  }
+}
+
 .privacy-page__inner {
   max-width: 900px;
   margin: 0 auto;

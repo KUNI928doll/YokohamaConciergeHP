@@ -23,7 +23,7 @@ get_header();
             <li class="breadcrumb__item">
                 <a href="<?php echo esc_url(home_url('/')); ?>">ホーム</a>
             </li>
-            <li class="breadcrumb__item">サービス紹介（観光ガイドサービス）</li>
+            <li class="breadcrumb__item"><?php echo esc_html(get_the_title()); ?></li>
         </ul>
     </nav>
         <section class="guide-overview js-fade-up">

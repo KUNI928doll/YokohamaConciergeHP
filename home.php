@@ -73,7 +73,7 @@ get_header();
             <li class="breadcrumb__item">
                 <a href="<?php echo esc_url(home_url("/")); ?>">ホーム</a>
             </li>
-            <li class="breadcrumb__item">お知らせ・イベント</li>
+            <li class="breadcrumb__item"><?php echo esc_html(get_the_title(get_option('page_for_posts'))); ?></li>
         </ul>
     </nav>
 

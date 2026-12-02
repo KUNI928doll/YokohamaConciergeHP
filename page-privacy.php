@@ -3,6 +3,14 @@ get_header();
 ?>
 
 <?php get_template_part('template-parts/inner-nav'); ?>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ul class="breadcrumb__list">
+        <li class="breadcrumb__item">
+            <a href="<?php echo esc_url(home_url('/')); ?>">ホーム</a>
+        </li>
+        <li class="breadcrumb__item"><?php echo esc_html(get_the_title()); ?></li>
+    </ul>
+</nav>
 
 <main id="main-content" class="privacy-page">
     <div class="privacy-page__inner">
