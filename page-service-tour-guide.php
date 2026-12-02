@@ -527,11 +527,11 @@ get_header();
                             <div class="guide-fee__options">
                                 <div class="guide-fee__option">
                                     <span class="guide-fee__option-label">音声ガイドのみ</span>
-                                    <span class="guide-fee__option-price">12,000円</span>
+                                    <span class="guide-fee__option-price" data-no-translation><?php echo yokohama_concierge_price(12000); ?></span>
                                 </div>
                                 <div class="guide-fee__option guide-fee__option--highlight">
                                     <span class="guide-fee__option-label">通訳付き</span>
-                                    <span class="guide-fee__option-price">20,000円</span>
+                                    <span class="guide-fee__option-price" data-no-translation><?php echo yokohama_concierge_price(20000); ?></span>
                                 </div>
                             </div>
                         </div>
@@ -542,11 +542,11 @@ get_header();
                             <div class="guide-fee__options">
                                 <div class="guide-fee__option">
                                     <span class="guide-fee__option-label">音声ガイドのみ</span>
-                                    <span class="guide-fee__option-price">22,000円</span>
+                                    <span class="guide-fee__option-price" data-no-translation><?php echo yokohama_concierge_price(22000); ?></span>
                                 </div>
                                 <div class="guide-fee__option guide-fee__option--highlight">
                                     <span class="guide-fee__option-label">通訳付き</span>
-                                    <span class="guide-fee__option-price">30,000円</span>
+                                    <span class="guide-fee__option-price" data-no-translation><?php echo yokohama_concierge_price(30000); ?></span>
                                 </div>
                             </div>
                         </div>

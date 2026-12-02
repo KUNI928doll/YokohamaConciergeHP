@@ -54,19 +54,19 @@ get_header();
       <tbody>
         <tr>
           <td>半日／音声ガイド</td>
-          <td>¥12,000</td>
+          <td data-no-translation><?php echo yokohama_concierge_price(12000); ?></td>
         </tr>
         <tr>
           <td>半日／通訳ガイド付</td>
-          <td>¥20,000</td>
+          <td data-no-translation><?php echo yokohama_concierge_price(20000); ?></td>
         </tr>
         <tr>
           <td>1日／音声ガイド</td>
-          <td>¥22,000</td>
+          <td data-no-translation><?php echo yokohama_concierge_price(22000); ?></td>
         </tr>
         <tr>
           <td>1日／通訳ガイド付</td>
-          <td>¥30,000</td>
+          <td data-no-translation><?php echo yokohama_concierge_price(30000); ?></td>
         </tr>
       </tbody>
     </table>
@@ -88,11 +88,11 @@ get_header();
       <tbody>
         <tr>
           <td>ホテル予約</td>
-          <td>¥2,200</td>
+          <td data-no-translation><?php echo yokohama_concierge_price(2200); ?></td>
         </tr>
         <tr>
           <td>飲食店舗・アトラクション予約</td>
-          <td>¥2,200</td>
+          <td data-no-translation><?php echo yokohama_concierge_price(2200); ?></td>
         </tr>
       </tbody>
     </table>
@@ -115,7 +115,7 @@ get_header();
       <tbody>
         <tr>
           <td>トランクお預かり（1個／1日）</td>
-          <td>¥1,800</td>
+          <td data-no-translation><?php echo yokohama_concierge_price(1800); ?></td>
         </tr>
       </tbody>
     </table>
@@ -300,12 +300,12 @@ Please enter any special requests in English if possible."></textarea>
                             <label for="hotel-budget" class="reservation-form__label">ご希望金額</label>
                             <select id="hotel-budget" name="price_rank" class="reservation-form__select">
                                 <option value="" disabled selected>選択してください</option>
-                                <option value="6000">〜6,000円</option>
-                                <option value="12000">〜12,000円</option>
-                                <option value="20000">〜20,000円</option>
-                                <option value="30000">〜30,000円</option>
-                                <option value="30000plus">30,000円〜</option>
-                                <option value="50000plus">50,000円〜</option>
+                                <option value="6000" data-no-translation><?php echo yokohama_concierge_price(6000, 'upto'); ?></option>
+                                <option value="12000" data-no-translation><?php echo yokohama_concierge_price(12000, 'upto'); ?></option>
+                                <option value="20000" data-no-translation><?php echo yokohama_concierge_price(20000, 'upto'); ?></option>
+                                <option value="30000" data-no-translation><?php echo yokohama_concierge_price(30000, 'upto'); ?></option>
+                                <option value="30000plus" data-no-translation><?php echo yokohama_concierge_price(30000, 'from'); ?></option>
+                                <option value="50000plus" data-no-translation><?php echo yokohama_concierge_price(50000, 'from'); ?></option>
                             </select>
                         </div>
                     </div>
@@ -431,14 +431,14 @@ Please enter any special requests in English if possible."></textarea>
                             <label for="dining-budget" class="reservation-form__label">ご希望金額</label>
                             <select id="dining-budget" name="price_rank" class="reservation-form__select">
                                 <option value="" disabled selected>選択してください</option>
-                                <option value="2000">〜2,000円</option>
-                                <option value="3000">〜3,000円</option>
-                                <option value="6000">〜6,000円</option>
-                                <option value="12000">〜12,000円</option>
-                                <option value="20000">〜20,000円</option>
-                                <option value="30000">〜30,000円</option>
-                                <option value="30000plus">30,000円〜</option>
-                                <option value="50000plus">50,000円〜</option>
+                                <option value="2000" data-no-translation><?php echo yokohama_concierge_price(2000, 'upto'); ?></option>
+                                <option value="3000" data-no-translation><?php echo yokohama_concierge_price(3000, 'upto'); ?></option>
+                                <option value="6000" data-no-translation><?php echo yokohama_concierge_price(6000, 'upto'); ?></option>
+                                <option value="12000" data-no-translation><?php echo yokohama_concierge_price(12000, 'upto'); ?></option>
+                                <option value="20000" data-no-translation><?php echo yokohama_concierge_price(20000, 'upto'); ?></option>
+                                <option value="30000" data-no-translation><?php echo yokohama_concierge_price(30000, 'upto'); ?></option>
+                                <option value="30000plus" data-no-translation><?php echo yokohama_concierge_price(30000, 'from'); ?></option>
+                                <option value="50000plus" data-no-translation><?php echo yokohama_concierge_price(50000, 'from'); ?></option>
                             </select>
                         </div>
                     </div>

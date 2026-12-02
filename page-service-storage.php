@@ -65,7 +65,7 @@ get_header();
                             <dt class="price__term">1トランク１日あたり</dt>
                             <dd class="price__value">
                                 <span class="price__dot"></span>
-                                <span class="price__desc">1,800円</span>
+                                <span class="price__desc" data-no-translation><?php echo yokohama_concierge_price(1800); ?></span>
                                 <span class="price__note"></span>
                             </dd>
                         </dl>

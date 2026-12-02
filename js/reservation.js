@@ -406,11 +406,19 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="reservation-estimate__breakdown">
       `;
 
+      // 日本語は「12,000円」、ほかの言語は「¥12,000」（PHP の yokohama_concierge_price() と同じ書き方）
+      const estimateLang = (typeof trp_data !== 'undefined' && trp_data.trp_current_language)
+        ? trp_data.trp_current_language : (document.documentElement.lang || 'ja');
+      const formatEstimatePrice = amount => {
+        const number = amount.toLocaleString('en-US');
+        return estimateLang.toLowerCase().startsWith('ja') ? `${number}円` : `¥${number}`;
+      };
+
       estimate.breakdown.forEach(item => {
         estimateHtml += `
           <div class="reservation-estimate__item">
             <span class="reservation-estimate__name">${item.name}</span>
-            <span class="reservation-estimate__price">¥${item.price.toLocaleString()}</span>
+            <span class="reservation-estimate__price" data-no-translation>${formatEstimatePrice(item.price)}</span>
           </div>
         `;
       });
@@ -419,7 +427,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div class="reservation-estimate__total">
               <span class="reservation-estimate__total-label">合計（税込）</span>
-              <span class="reservation-estimate__total-price">¥${estimate.total.toLocaleString()}</span>
+              <span class="reservation-estimate__total-price" data-no-translation>${formatEstimatePrice(estimate.total)}</span>
             </div>
             <div class="reservation-estimate__footer">
               ※最終的な料金は、ご予約内容確定後に改めてご案内いたします。

@@ -237,7 +237,14 @@ document.addEventListener('DOMContentLoaded', function() {
   };
 
   // price_rank表示ラベル（インデックス=ランク番号）
-  const PRICE_RANK_LABELS = ['', '～¥2,000', '～¥3,000', '～¥6,000', '～¥12,000', '～¥20,000', '～¥30,000', '¥30,000～', '¥50,000～'];
+  // 日本語は「〜6,000円」、ほかの言語は「~¥6,000」（PHP の yokohama_concierge_price() と同じ書き方）
+  const formatPrice = amount => {
+    const number = amount.toLocaleString('en-US');
+    return getLang() === 'ja' ? `${number}円` : `¥${number}`;
+  };
+  const upto = amount => (getLang() === 'ja' ? '〜' : '~') + formatPrice(amount);
+  const from = amount => formatPrice(amount) + (getLang() === 'ja' ? '〜' : '+');
+  const PRICE_RANK_LABELS = ['', upto(2000), upto(3000), upto(6000), upto(12000), upto(20000), upto(30000), from(30000), from(50000)];
 
   // フォーム条件でお店をフィルタリング
   function filterShops(category) {
@@ -371,7 +378,7 @@ document.addEventListener('DOMContentLoaded', function() {
               <h4 class="shop-card__name">${escapeHtml(shop.name)}</h4>
               ${coupon}
             </div>
-            <span class="shop-card__price">${priceLabel}</span>
+            <span class="shop-card__price" data-no-translation>${priceLabel}</span>
           </div>
           <div class="shop-card__meta">
             <span class="shop-card__area"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> ${escapeHtml(shop.area)}</span>

@@ -56,24 +56,24 @@ get_header();
             
             <h3 class="privacy-page__subheading">1. 観光ガイドサービス料金（1組あたり）</h3>
             <ul class="privacy-page__list">
-                <li>動画ガイド（半日）：12,000円</li>
-                <li>通訳ガイド付（半日）：20,000円</li>
-                <li>動画ガイド（1日）：22,000円</li>
-                <li>通訳ガイド付（1日）：30,000円</li>
+                <li>動画ガイド（半日）：<span data-no-translation><?php echo yokohama_concierge_price(12000); ?></span></li>
+                <li>通訳ガイド付（半日）：<span data-no-translation><?php echo yokohama_concierge_price(20000); ?></span></li>
+                <li>動画ガイド（1日）：<span data-no-translation><?php echo yokohama_concierge_price(22000); ?></span></li>
+                <li>通訳ガイド付（1日）：<span data-no-translation><?php echo yokohama_concierge_price(30000); ?></span></li>
             </ul>
             <p class="privacy-page__text privacy-page__note">ガイド案内は 1組8名まで とし、9名以上の案内は行いません。<br>※交通費・入場料等は別途利用者負担。</p>
 
             <h3 class="privacy-page__subheading">2. 予約代行サービス料金</h3>
             <ul class="privacy-page__list">
-                <li>ホテル予約代行：2,200円</li>
-                <li>飲食店舗予約代行：2,200円</li>
+                <li>ホテル予約代行：<span data-no-translation><?php echo yokohama_concierge_price(2200); ?></span></li>
+                <li>飲食店舗予約代行：<span data-no-translation><?php echo yokohama_concierge_price(2200); ?></span></li>
 
             </ul>
             <p class="privacy-page__text privacy-page__note">※予約代行手数料は予約完了後、いかなる理由でも返金不可とします。<br>※飲食代・宿泊代・体験料は現地事業者へ直接支払いとなります。</p>
 
             <h3 class="privacy-page__subheading">3. トランクお預かりサービス</h3>
             <ul class="privacy-page__list">
-                <li>1個／1日：1,800円</li>
+                <li>1個／1日：<span data-no-translation><?php echo yokohama_concierge_price(1800); ?></span></li>
             </ul>
             <p class="privacy-page__text privacy-page__note">※1m × 1m以内のサイズのみ預かり可能<br>※返却は預かり時点の外観状態を保証し、内部物品の破損・紛失等は保証対象外とします。</p>
 

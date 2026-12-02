@@ -309,7 +309,7 @@ get_header();
                             <dt class="price__term">予約代行</dt>
                             <dd class="price__value">
                                 <span class="price__dot"></span>
-                                <span class="price__desc">2,200円</span>
+                                <span class="price__desc" data-no-translation><?php echo yokohama_concierge_price(2200); ?></span>
                                 <span class="price__note"></span>
                             </dd>
                         </dl>
@@ -322,7 +322,7 @@ get_header();
                                 <dt class="price__term price__term--additional">前日・当日の予約</dt>
                                 <dd class="price__value">
                                     <span class="price__dot"></span>
-                                    <span class="price__desc">+1,000円</span>
+                                    <span class="price__desc" data-no-translation><?php echo yokohama_concierge_price(1000, 'plus'); ?></span>
                                     <span class="price__note">予約代行料金に追加</span>
                                 </dd>
                             </dl>

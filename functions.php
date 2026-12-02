@@ -624,7 +624,7 @@ function yokohama_concierge_enqueue_scripts() {
             'yokohama-shop-selector',
             get_template_directory_uri() . '/js/shop-selector.js',
             array('jquery'),
-            '1.4.1',
+            filemtime(get_template_directory() . '/js/shop-selector.js'),
             true
         );
         
@@ -2185,3 +2185,36 @@ function yokohama_concierge_google_analytics() {
     <?php
 }
 add_action('wp_head', 'yokohama_concierge_google_analytics', 1);
+
+/**
+ * 料金の表記を言語ごとにそろえて返す（TranslatePress には訳させない）
+ * 日本語は「12,000円」、ほかの言語は「¥12,000」。
+ * 機械翻訳で「12,000 yen」「JPY1,800」「12,000원」などばらばらになっていたため、
+ * 金額だけの所はこの関数で出し、呼び出し側の要素に data-no-translation を付ける。
+ *
+ * @param int    $amount 金額（税込）
+ * @param string $type   'plain'＝金額だけ / 'plus'＝「+1,000円」 / 'upto'＝「〜6,000円」 / 'from'＝「30,000円〜」
+ * @return string エスケープ済みの文字列
+ */
+function yokohama_concierge_price($amount, $type = 'plain') {
+    $lang   = isset($GLOBALS['TRP_LANGUAGE']) ? $GLOBALS['TRP_LANGUAGE'] : 'ja';
+    $is_ja  = (strtolower(substr($lang, 0, 2)) === 'ja');
+    $number = number_format((int) $amount);
+    $price  = $is_ja ? $number . '円' : '¥' . $number;
+
+    switch ($type) {
+        case 'plus':
+            $text = '+' . $price;
+            break;
+        case 'upto':
+            $text = ($is_ja ? '〜' : '~') . $price;
+            break;
+        case 'from':
+            $text = $is_ja ? $price . '〜' : $price . '+';
+            break;
+        default:
+            $text = $price;
+    }
+
+    return esc_html($text);
+}
