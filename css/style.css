@@ -12792,6 +12792,22 @@ button {
   }
 }
 
+@media (min-width: 1201px) {
+  .category--play .container::before {
+    display: none;
+  }
+  .category--play::after {
+    content: "";
+    position: absolute;
+    left: -53px;
+    top: 595px;
+    width: 276px;
+    height: 255px;
+    background: url(../images/service-reserve/mascot@2x.png) center center/contain no-repeat;
+    z-index: 2;
+    pointer-events: none;
+  }
+}
 .privacy-page {
   padding: 120px 20px 150px;
   background: #f9fafb;

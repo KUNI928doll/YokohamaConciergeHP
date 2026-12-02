@@ -1081,3 +1081,25 @@ button {
     padding-top: 60px;
   }
 }
+
+// 「あそぶ」の灰色の箱の左のマスコット（1201px 以上）
+// もとは .container::before で箱の左はしから 203px 外に置いているが、箱（.category__box）が overflow: hidden なので、
+// 絵の幅 276px のうち右の 73px しか見えず、切れていた。箱のひとつ外側（.category--play）に移して、同じ位置にまるごと出す
+// （箱の位置 left 150px・top 269px ＋ 絵の位置 left -203px・top 326px ＝ left -53px・top 595px）
+@media (min-width: 1201px) {
+  .category--play .container::before {
+    display: none;
+  }
+
+  .category--play::after {
+    content: "";
+    position: absolute;
+    left: -53px;
+    top: 595px;
+    width: 276px;
+    height: 255px;
+    background: url(../images/service-reserve/mascot@2x.png) center center / contain no-repeat;
+    z-index: 2;
+    pointer-events: none;
+  }
+}
