@@ -72,6 +72,14 @@
         <img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/icon-pagetop.png" alt="ページトップへ" width="192" height="192">
     </a>
     <?php wp_footer(); ?>
+
+    <!-- AIチャットボット（takumi-dx）。本番で直接足されていたものを、テーマにも入れた（2026-12-03）。
+         ヘッダーの「AIチャットで24時間ご相談OK」（js/header.js の initChatOpen）は、このチャットの #launcher を押して開く -->
+    <div id="chatbot"></div>
+    <input type="hidden" id="client_id" value="38196">
+    <link rel="stylesheet" href="https://www.takumi-dx.com/assets/css/addstyle-with-close.css">
+    <script defer src="https://www.takumi-dx.com/chatbot/js?client_id=38196"></script>
+    <script defer src="https://www.takumi-dx.com/assets/js/chatbot.js"></script>
 </body>
 
 </html>
