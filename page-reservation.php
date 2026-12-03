@@ -26,6 +26,43 @@ get_header();
         </ul>
     </nav>
 
+    <?php
+    // Stripe の支払いが終わった・キャンセルしたあとに、このページへ戻ってきたときのお知らせ（言語ごとの文。TranslatePress には訳させない）
+    // 戻り先は functions.php の success_url（?reservation=success&session_id=…）と cancel_url（?reservation=cancelled）
+    $yc_reservation_status = isset($_GET['reservation']) ? sanitize_key(wp_unslash($_GET['reservation'])) : '';
+    $yc_has_session        = !empty($_GET['session_id']);
+    $yc_notice_type        = '';
+    if ($yc_reservation_status === 'success' && $yc_has_session) {
+        $yc_notice_type = 'success';
+    } elseif ($yc_reservation_status === 'cancelled') {
+        $yc_notice_type = 'cancelled';
+    }
+
+    if ($yc_notice_type) :
+        $yc_notice_lang  = strtolower(substr(isset($GLOBALS['TRP_LANGUAGE']) ? $GLOBALS['TRP_LANGUAGE'] : 'ja', 0, 2));
+        $yc_notice_texts = array(
+            'success' => array(
+                'ja' => 'お支払いありがとうございました。ご予約の受付メールをお送りしましたので、ご確認ください。',
+                'en' => 'Thank you for your payment. We have sent you a reservation confirmation email. Please check your inbox.',
+                'zh' => '感謝您完成付款。我們已寄出預約受理通知信，請查收。',
+                'ko' => '결제해 주셔서 감사합니다. 예약 접수 메일을 보내드렸으니 확인해 주세요.',
+            ),
+            'cancelled' => array(
+                'ja' => 'お支払いはキャンセルされました。もう一度ご予約される場合は、予約フォームからお手続きください。',
+                'en' => 'Your payment has been canceled. If you would like to make a reservation again, please use the reservation form below.',
+                'zh' => '付款已取消。如需重新預約，請透過下方的預約表單辦理。',
+                'ko' => '결제가 취소되었습니다. 다시 예약하시려면 아래 예약 양식에서 진행해 주세요.',
+            ),
+        );
+        $yc_notice_text = isset($yc_notice_texts[$yc_notice_type][$yc_notice_lang])
+            ? $yc_notice_texts[$yc_notice_type][$yc_notice_lang]
+            : $yc_notice_texts[$yc_notice_type]['ja'];
+    ?>
+        <div class="reservation-notice reservation-notice--<?php echo esc_attr($yc_notice_type); ?>" role="status" data-no-translation>
+            <p class="reservation-notice__text"><?php echo esc_html($yc_notice_text); ?></p>
+        </div>
+    <?php endif; ?>
+
     <section class="reservation">
         <div class="reservation__inner inner">
             <div class="reservation__head">

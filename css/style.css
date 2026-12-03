@@ -8394,6 +8394,44 @@ body :has(+ .contact--bottom) {
   }
 }
 
+.reservation-notice {
+  max-width: 1080px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+}
+@media (max-width: 768px) {
+  .reservation-notice {
+    margin-bottom: 24px;
+    padding: 0 16px;
+  }
+}
+
+.reservation-notice__text {
+  padding: 20px 24px;
+  border-radius: 12px;
+  border: 2px solid currentColor;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.7;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  .reservation-notice__text {
+    padding: 16px;
+    font-size: 1.5rem;
+  }
+}
+
+.reservation-notice--success .reservation-notice__text {
+  color: #1d6b3a;
+  background: #eaf6ee;
+}
+
+.reservation-notice--cancelled .reservation-notice__text {
+  color: #8a5a00;
+  background: #fff5e0;
+}
+
 .inquiry {
   padding: clamp(48px, 10vw, 100px) 0 200px;
   background: linear-gradient(180deg, rgba(29, 67, 117, 0.04), rgba(255, 255, 255, 0));
