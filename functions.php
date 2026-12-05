@@ -109,7 +109,7 @@ function yokohama_concierge_schema_markup() {
             array(
                 '@type' => 'OpeningHoursSpecification',
                 'dayOfWeek' => array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'),
-                'opens' => '10:00',
+                'opens' => '09:00',
                 'closes' => '18:00'
             )
         )
@@ -302,7 +302,7 @@ function yokohama_concierge_get_meta_description() {
         'service-storage'    => '横浜観光を手ぶらで楽しめるトランク（スーツケース・手荷物）お預かりサービスです。チェックイン前・チェックアウト後の観光に便利にご利用いただけます。',
         'service-tour-guide' => '元町・中華街・みなとみらいなど横浜の名所を、半日コース・1日コースでご案内する観光ガイドサービスです。通訳付きプランもご用意しています。',
         'yokohama'           => '元町・山手、中華街・山下公園、日本大通り、馬車道、桜木町、関内、みなとみらいなど、横浜の主要エリアの見どころとアクセスをご紹介します。',
-        'contact'            => 'YOKOHAMA Concierge（ハマナビサービス）へのお問い合わせページです。サービス内容やご予約、お見積もりについてお気軽にご相談ください。対応時間10:00〜18:00。',
+        'contact'            => 'YOKOHAMA Concierge（ハマナビサービス）へのお問い合わせページです。サービス内容やご予約、お見積もりについてお気軽にご相談ください。対応時間9:00〜18:00。',
         'reservation'        => '予約代行・トランクお預かり・観光ガイドサービスのご予約フォームです。安全なオンライン決済（Stripe）に対応しています。',
         'news'               => 'YOKOHAMA Concierge（ハマナビサービス）からのお知らせと、横浜のイベント情報をお届けします。',
         'privacy'            => 'YOKOHAMA Concierge（ハマナビサービス）のプライバシーポリシー（個人情報保護方針）です。',

@@ -113,6 +113,35 @@
     margin-bottom: 24px;
   }
 
+  // 予約代行（店舗・施設）の料金の注記
+  &__fee-note {
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    border-left: 4px solid var(--color-accent);
+    background: #fff7ef;
+    font-size: 1.4rem;
+    line-height: 1.8;
+    color: #405071;
+  }
+
+  // トランクお預かりの休止のお知らせ
+  &__suspended {
+    padding: 16px 20px;
+    border-radius: 8px;
+    border: 2px solid #c9a227;
+    background: #fffbea;
+  }
+
+  &__suspended-text {
+    font-size: 1.5rem;
+    line-height: 1.8;
+    color: #5c4a00;
+
+    &:first-child {
+      font-weight: 700;
+    }
+  }
+
   &__grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));

@@ -27,6 +27,14 @@ get_header();
     </nav>
 
     <?php
+    // このページで言語ごとに出し分ける文の、言語のキー（ja / en / zh / ko）
+    $yc_page_lang = strtolower(substr(isset($GLOBALS['TRP_LANGUAGE']) ? $GLOBALS['TRP_LANGUAGE'] : 'ja', 0, 2));
+    if (!in_array($yc_page_lang, array('ja', 'en', 'zh', 'ko'), true)) {
+        $yc_page_lang = 'ja';
+    }
+    ?>
+
+    <?php
     // Stripe の支払いが終わった・キャンセルしたあとに、このページへ戻ってきたときのお知らせ（言語ごとの文。TranslatePress には訳させない）
     // 戻り先は functions.php の success_url（?reservation=success&session_id=…）と cancel_url（?reservation=cancelled）
     $yc_reservation_status = isset($_GET['reservation']) ? sanitize_key(wp_unslash($_GET['reservation'])) : '';
@@ -408,6 +416,16 @@ Please enter any special requests in English if possible."></textarea>
                         </button>
                     </div>
                     <p class="reservation-form__description">ご希望の日時・人数・ご予算をお知らせください。条件に合う店舗・施設をご提案します。</p>
+                    <?php
+                    // 予約代行の料金の注記（言語ごとの文。TranslatePress には訳させない）
+                    $yc_dining_fee_notes = array(
+                        'ja' => '予約代行料金：1件 2,200円（税込）。当日・前日のご依頼は +1,000円です。クーポンをお使いの場合も、予約代行料金はかかります。',
+                        'en' => 'Booking service fee: ¥2,200 per booking (tax incl.). Same-day or previous-day requests: +¥1,000. The fee also applies when using a coupon.',
+                        'zh' => '預約代辦費：每件2,200日圓（含稅）。當天或前一天的委託需另加1,000日圓。使用優惠券時，仍需支付預約代辦費。',
+                        'ko' => '예약 대행 요금: 1건 2,200엔(세금 포함). 당일·전날 의뢰는 +1,000엔입니다. 쿠폰을 사용하시는 경우에도 예약 대행 요금이 발생합니다.',
+                    );
+                    ?>
+                    <p class="reservation-form__fee-note" data-no-translation><?php echo esc_html($yc_dining_fee_notes[$yc_page_lang]); ?></p>
                     <div class="reservation-form__grid">
                         <div class="reservation-form__field">
                             <label for="dining-date" class="reservation-form__label">予約日</label>
@@ -536,20 +554,33 @@ Please enter any special requests (allergies, celebrations, or attraction detail
                 <div class="reservation-form__section">
                     <div class="reservation-form__section-head">
                         <h3 class="reservation-form__legend">トランクお預かりサービス</h3>
-                        <button type="button" class="reservation-form__section-clear-btn" data-section="luggage" title="このセクションをクリア">
-                            <i class="fas fa-eraser" aria-hidden="true"></i> クリア
-                        </button>
                     </div>
-                    <p class="reservation-form__description">大きなお荷物も安心してお預けください。お預かり数や日時をご入力ください。</p>
+                    <?php
+                    // トランクお預かりは受付を休止中（2026-12-05 依頼主より）。
+                    // 入力欄は隠して disabled にし、送信・見積もり・Stripe の支払いに入らないようにする。
+                    // 再開するときは、この休止の文を元の説明文に戻し、下の hidden と disabled を外す
+                    $yc_luggage_suspended = array(
+                        'ja' => array('誠に申し訳ございませんが、トランクお預かりサービスは現在休止しております。', 'お荷物は駅のコインロッカーをご利用ください。ロッカーの場所は、画面右下のチャットでご案内いたします。'),
+                        'en' => array('We sincerely apologize, but our luggage storage service is currently suspended.', 'Please use the coin lockers at the station. Our chat (bottom right of the screen) can guide you to the nearest lockers.'),
+                        'zh' => array('非常抱歉，行李寄放服務目前暫停中。', '敬請利用車站的投幣式置物櫃。點選畫面右下方的聊天服務，即可為您介紹置物櫃位置。'),
+                        'ko' => array('대단히 죄송하지만, 짐 보관 서비스는 현재 중단 중입니다.', '역의 코인 로커를 이용해 주시기 바랍니다. 화면 오른쪽 아래의 채팅에서 로커 위치를 안내해 드립니다.'),
+                    );
+                    ?>
+                    <div class="reservation-form__suspended" data-no-translation>
+                        <?php foreach ($yc_luggage_suspended[$yc_page_lang] as $yc_line) : ?>
+                            <p class="reservation-form__suspended-text"><?php echo esc_html($yc_line); ?></p>
+                        <?php endforeach; ?>
+                    </div>
+                    <div class="reservation-form__luggage-fields" hidden>
                     <div class="reservation-form__grid">
                         <div class="reservation-form__field">
                             <label for="luggage-date" class="reservation-form__label">予約日</label>
-                            <input type="date" id="luggage-date" name="luggageDate"
+                            <input type="date" id="luggage-date" disabled name="luggageDate"
                                 class="reservation-form__input">
                         </div>
                         <div class="reservation-form__field">
                             <label for="luggage-time" class="reservation-form__label">お預かり時間</label>
-                            <select id="luggage-time" name="luggageTime" class="reservation-form__select">
+                            <select id="luggage-time" disabled name="luggageTime" class="reservation-form__select">
                                 <option value="" disabled selected>選択してください</option>
                                 <?php
                                 for ($h = 0; $h < 24; $h++) {
@@ -564,15 +595,16 @@ Please enter any special requests (allergies, celebrations, or attraction detail
                         <div class="reservation-form__field">
                             <label for="luggage-count" class="reservation-form__label">予約個数</label>
                             <input type="number" id="luggage-count" name="luggageCount"
-                                class="reservation-form__input" min="0" placeholder="例）2">
+                                disabled class="reservation-form__input" min="0" placeholder="例）2">
                         </div>
                     </div>
                     <div class="reservation-form__field reservation-form__field--full">
                         <label for="luggage-notes" class="reservation-form__label">その他ご希望事項</label>
-                        <textarea id="luggage-notes" name="luggageNotes" class="reservation-form__textarea" rows="4"
+                        <textarea id="luggage-notes" disabled name="luggageNotes" class="reservation-form__textarea" rows="4"
                             placeholder="サイズや受け渡し希望時間など
 Please enter any special requests in English if possible."></textarea>
                     </div>
+                    </div><!-- /.reservation-form__luggage-fields -->
                 </div>
 
                 <div class="reservation-form__notice">

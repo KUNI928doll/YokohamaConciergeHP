@@ -166,7 +166,7 @@ get_header();
                         <img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/header_mobileicon.png" alt="" aria-hidden="true">
                         <span>070-1526-3845</span>
                     </li>
-                    <li class="contact__item contact__item--time">対応時間：10:00〜18:00／不定休</li>
+                    <li class="contact__item contact__item--time">対応時間：9:00〜18:00／不定休</li>
                     <li class="contact__item contact__item--mail">
                         <img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/header_mailicon.png" alt="" aria-hidden="true">
                         <span>info@hamanavi-s.jp</span>

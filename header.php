@@ -61,9 +61,14 @@
                         </li>
                         <li class="header__utility-item header__utility-item--xwide">
                             <a href="/contact/" class="header__utility-link is-column is-gap-large">
-                                <img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/header_mailicon.png" alt="メールアイコン"
-                                    class="header__icon header__icon--mail" width="25" height="18">
-                                メール
+                                <img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/header_mailicon.png" alt=""
+                                    class="header__icon header__icon--mail" width="25" height="18" aria-hidden="true">
+                                <?php
+                                // 言語ごとの文言（TranslatePress には訳させない。繁体字で「函」と訳されていたため）
+                                $yc_mail_labels = array('ja' => 'メール', 'en' => 'Mail', 'zh' => '郵件', 'ko' => '이메일');
+                                $yc_mail_key    = strtolower(substr(isset($GLOBALS['TRP_LANGUAGE']) ? $GLOBALS['TRP_LANGUAGE'] : 'ja', 0, 2));
+                                ?>
+                                <span data-no-translation><?php echo esc_html(isset($yc_mail_labels[$yc_mail_key]) ? $yc_mail_labels[$yc_mail_key] : $yc_mail_labels['ja']); ?></span>
                             </a>
                         </li>
                     </ul>
@@ -90,10 +95,10 @@
                             // 営業時間とAIチャットの案内（言語ごとの文言。TranslatePress には訳させない）
                             $yc_trp_lang = isset($GLOBALS['TRP_LANGUAGE']) ? $GLOBALS['TRP_LANGUAGE'] : 'ja';
                             $yc_time_texts = array(
-                                'ja' => array('hours' => '営業時間 10:00〜18:00（日本時間）<span class="header__time-nowrap">／不定休</span>', 'chat' => 'AIチャットで24時間ご相談OK'),
-                                'en' => array('hours' => 'Business hours: 10:00–18:00 (Japan time)', 'chat' => 'AI chat available 24/7'),
-                                'zh' => array('hours' => '營業時間 10:00〜18:00（日本時間）', 'chat' => 'AI聊天24小時隨時諮詢'),
-                                'ko' => array('hours' => '영업시간 10:00~18:00 (일본 시간)', 'chat' => 'AI 채팅으로 24시간 상담 가능'),
+                                'ja' => array('hours' => '営業時間 9:00〜18:00（日本時間）<span class="header__time-nowrap">／不定休</span>', 'chat' => 'AIチャットで24時間ご相談OK'),
+                                'en' => array('hours' => 'Business hours: 9:00–18:00 (Japan time)', 'chat' => 'AI chat available 24/7'),
+                                'zh' => array('hours' => '營業時間 9:00〜18:00（日本時間）', 'chat' => 'AI聊天24小時隨時諮詢'),
+                                'ko' => array('hours' => '영업시간 9:00~18:00 (일본 시간)', 'chat' => 'AI 채팅으로 24시간 상담 가능'),
                             );
                             $yc_time_key = strtolower(substr($yc_trp_lang, 0, 2));
                             $yc_time_text = isset($yc_time_texts[$yc_time_key]) ? $yc_time_texts[$yc_time_key] : $yc_time_texts['ja'];

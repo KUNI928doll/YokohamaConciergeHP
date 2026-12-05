@@ -748,7 +748,7 @@ get_header();
                                 <span>070-1526-3845</span>
                             </a>
                         </li>
-                        <li class="contact__item contact__item--time">対応時間：10:00〜18:00／不定休</li>
+                        <li class="contact__item contact__item--time">対応時間：9:00〜18:00／不定休</li>
                         <li class="contact__item contact__item--mail">
                             <a href="mailto:info@hamanavi-s.jp" class="contact__mail">
                                 <img loading="lazy" src="<?php echo esc_url(get_template_directory_uri()); ?>/images/header_mailicon.png" alt="" aria-hidden="true">
