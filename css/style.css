@@ -12730,6 +12730,25 @@ button {
   text-align: center;
 }
 
+.storage-suspended {
+  max-width: 720px;
+  margin-inline: auto;
+  margin-bottom: 40px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  border: 2px solid #c9a227;
+  background: #fffbea;
+  text-align: center;
+}
+.storage-suspended__text {
+  font-size: 1.5rem;
+  line-height: 1.8;
+  color: #5c4a00;
+}
+.storage-suspended__text:first-child {
+  font-weight: 700;
+}
+
 .support__catchphrase {
   display: inline-flex;
   position: relative;

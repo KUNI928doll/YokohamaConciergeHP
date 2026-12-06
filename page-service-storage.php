@@ -44,6 +44,13 @@ get_header();
                     </p>
                 </div>
 
+                <!-- 休止中のお知らせ（2026-12-05 依頼主より休止。再開するときはこの div を外す） -->
+                <div class="storage-suspended" data-no-translation>
+                    <?php foreach (yokohama_concierge_luggage_suspended_lines() as $yc_line) : ?>
+                        <p class="storage-suspended__text"><?php echo esc_html($yc_line); ?></p>
+                    <?php endforeach; ?>
+                </div>
+
             </div>
         </section>
         <!-- 料金セクション -->

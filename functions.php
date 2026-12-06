@@ -2218,3 +2218,22 @@ function yokohama_concierge_price($amount, $type = 'plain') {
 
     return esc_html($text);
 }
+
+/**
+ * トランクお預かりの「休止中」のお知らせの文を、今の言語で返す（2026-12-05 依頼主より休止）
+ * 予約ページとトランクお預かりのページの両方で使う。出す要素には data-no-translation を付ける。
+ * 再開するときは、この関数を呼んでいる所（page-reservation.php・page-service-storage.php）を外す。
+ *
+ * @return string[] 1行目＝お詫び、2行目＝ご案内（エスケープ前）
+ */
+function yokohama_concierge_luggage_suspended_lines() {
+    $lines = array(
+        'ja' => array('誠に申し訳ございませんが、トランクお預かりサービスは現在休止しております。', 'お荷物は駅のコインロッカーをご利用ください。ロッカーの場所は、画面左下のチャットでご案内いたします。'),
+        'en' => array('We sincerely apologize, but our luggage storage service is currently suspended.', 'Please use the coin lockers at the station. Our chat (bottom left of the screen) can guide you to the nearest lockers.'),
+        'zh' => array('非常抱歉，行李寄存服務目前暫停中。', '敬請利用車站的投幣式置物櫃。點選畫面左下方的聊天服務，即可為您介紹置物櫃位置。'),
+        'ko' => array('대단히 죄송하지만, 짐 보관 서비스는 현재 중단 중입니다.', '역의 코인 로커를 이용해 주시기 바랍니다. 화면 왼쪽 아래의 채팅에서 로커 위치를 안내해 드립니다.'),
+    );
+    $lang = strtolower(substr(isset($GLOBALS['TRP_LANGUAGE']) ? $GLOBALS['TRP_LANGUAGE'] : 'ja', 0, 2));
+
+    return isset($lines[$lang]) ? $lines[$lang] : $lines['ja'];
+}

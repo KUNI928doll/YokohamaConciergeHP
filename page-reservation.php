@@ -559,15 +559,10 @@ Please enter any special requests (allergies, celebrations, or attraction detail
                     // トランクお預かりは受付を休止中（2026-12-05 依頼主より）。
                     // 入力欄は隠して disabled にし、送信・見積もり・Stripe の支払いに入らないようにする。
                     // 再開するときは、この休止の文を元の説明文に戻し、下の hidden と disabled を外す
-                    $yc_luggage_suspended = array(
-                        'ja' => array('誠に申し訳ございませんが、トランクお預かりサービスは現在休止しております。', 'お荷物は駅のコインロッカーをご利用ください。ロッカーの場所は、画面右下のチャットでご案内いたします。'),
-                        'en' => array('We sincerely apologize, but our luggage storage service is currently suspended.', 'Please use the coin lockers at the station. Our chat (bottom right of the screen) can guide you to the nearest lockers.'),
-                        'zh' => array('非常抱歉，行李寄放服務目前暫停中。', '敬請利用車站的投幣式置物櫃。點選畫面右下方的聊天服務，即可為您介紹置物櫃位置。'),
-                        'ko' => array('대단히 죄송하지만, 짐 보관 서비스는 현재 중단 중입니다.', '역의 코인 로커를 이용해 주시기 바랍니다. 화면 오른쪽 아래의 채팅에서 로커 위치를 안내해 드립니다.'),
-                    );
+                    // 休止の文は functions.php の yokohama_concierge_luggage_suspended_lines()（トランクお預かりのページと共通）
                     ?>
                     <div class="reservation-form__suspended" data-no-translation>
-                        <?php foreach ($yc_luggage_suspended[$yc_page_lang] as $yc_line) : ?>
+                        <?php foreach (yokohama_concierge_luggage_suspended_lines() as $yc_line) : ?>
                             <p class="reservation-form__suspended-text"><?php echo esc_html($yc_line); ?></p>
                         <?php endforeach; ?>
                     </div>
