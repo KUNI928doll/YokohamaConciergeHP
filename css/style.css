@@ -7089,6 +7089,11 @@ body :has(+ .contact--bottom) {
   font-size: 1.5rem;
   line-height: 1.8;
   color: #5c4a00;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+.reservation-form__suspended-text:lang(ko) {
+  word-break: keep-all;
 }
 .reservation-form__suspended-text:first-child {
   font-weight: 700;
@@ -12744,6 +12749,11 @@ button {
   font-size: 1.5rem;
   line-height: 1.8;
   color: #5c4a00;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+.storage-suspended__text:lang(ko) {
+  word-break: keep-all;
 }
 .storage-suspended__text:first-child {
   font-weight: 700;

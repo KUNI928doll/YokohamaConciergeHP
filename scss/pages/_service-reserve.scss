@@ -955,6 +955,12 @@ button {
     font-size: 1.5rem;
     line-height: 1.8;
     color: #5c4a00;
+    word-break: auto-phrase;
+    text-wrap: pretty;
+
+    &:lang(ko) {
+      word-break: keep-all;
+    }
 
     &:first-child {
       font-weight: 700;
