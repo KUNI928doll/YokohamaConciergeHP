@@ -1416,6 +1416,8 @@ function yokohama_concierge_create_stripe_session() {
     // 送信元情報を記録（決済完了後に予約データへ引き継ぐ）
     $form_data_to_save['_client_ip'] = yokohama_concierge_get_client_ip();
     $form_data_to_save['_client_ua'] = yokohama_concierge_get_client_ua();
+    // 予約したページの言語（受付メールをこの言語で送る）
+    $form_data_to_save['lang'] = yokohama_concierge_detect_request_lang();
 
     $form_data_json = json_encode($form_data_to_save, JSON_UNESCAPED_UNICODE);
     $temp_key = 'stripe_form_' . time() . '_' . wp_generate_password(12, false);
@@ -1782,7 +1784,9 @@ function yokohama_concierge_send_reservation_emails($post_id, $form_data, $amoun
     $admin_message .= "お名前: " . $name . "\n";
     $admin_message .= "メールアドレス: " . $email . "\n";
     $admin_message .= "電話番号: " . $phone . "\n";
-    $admin_message .= "決済金額: ¥" . number_format($amount_total) . "\n\n";
+    $admin_message .= "決済金額: ¥" . number_format($amount_total) . "\n";
+    $admin_lang_labels = array('ja' => '日本語', 'en' => '英語', 'zh' => '繁體中文', 'ko' => '韓国語');
+    $admin_message .= "予約したページの言語: " . $admin_lang_labels[yokohama_concierge_reservation_lang($form_data)] . "（お客さまへの受付メールもこの言語）\n\n";
     
     // 予約内容の詳細を追加
     if (!empty($form_data['guideCourse'])) {
@@ -1841,91 +1845,21 @@ function yokohama_concierge_send_reservation_emails($post_id, $form_data, $amoun
 
     wp_mail($admin_to, $admin_subject, $admin_message, $admin_headers);
     
-    // 顧客への自動返信メール（api/send-reservation.php の generateCustomerEmailBody と整合）
-    $customer_subject = '【YOKOHAMA Concierge】ご予約受付完了／現在手配中のお知らせ';
-    $customer_message = $name . " 様\n";
-    $customer_message .= "この度はYOKOHAMA Concierge（ハマナビサービス）をご利用いただき、誠にありがとうございます。\n";
-    $customer_message .= "ご予約のお申し込みおよび決済を確認いたしました。\n";
-    $customer_message .= "現在、ご希望内容に基づき提携店舗・提携事業者へ予約手配を進めております。\n";
-    $customer_message .= "ご希望の日時・内容にて手配が完了次第、担当者より正式な「予約確定メール」を改めてお送りいたしますので、今しばらくお待ちください。\n";
-    $customer_message .= "なお、満席・満室・予約不可等によりご希望内容での手配が難しい場合は、同等条件の代替候補をご提案させていただく場合がございます。その際はメールにてご相談申し上げます。\n";
-    $customer_message .= "\n";
-    $customer_message .= "受付内容\n";
-    $customer_message .= "予約ID：#" . $post_id . "\n";
-    $customer_message .= "お名前：" . $name . "\n";
-    $customer_message .= "電話番号：" . $phone . "\n";
-    $customer_message .= "メールアドレス：" . $email . "\n";
-    $customer_message .= "お支払い金額：¥" . number_format($amount_total) . "\n";
-    
-    // 予約内容の詳細
-    if (!empty($form_data['guideCourse'])) {
-        $course_label = $form_data['guideCourse'];
-        $course_map = array(
-            'half_audio' => '半日コース（音声ガイド）',
-            'half_interpreter' => '半日コース（通訳付き）',
-            'full_audio' => '1日コース（音声ガイド）',
-            'full_interpreter' => '1日コース（通訳付き）',
-            'half' => '半日コース',
-            'full' => '1日コース'
-        );
-        if (isset($course_map[$course_label])) {
-            $course_label = $course_map[$course_label];
-        }
-        $customer_message .= "【観光ガイドサービス】\n";
-        $customer_message .= "コース：" . $course_label . "\n";
-        if (!empty($form_data['guideArea'])) {
-            $customer_message .= "エリア：" . $form_data['guideArea'] . "\n";
-        }
-        if (!empty($form_data['guideDate'])) {
-            $customer_message .= "予約日：" . $form_data['guideDate'] . "\n";
-        }
-        $guide_adults = isset($form_data['guideAdults']) ? intval($form_data['guideAdults']) : 0;
-        $guide_children = isset($form_data['guideChildren']) ? intval($form_data['guideChildren']) : 0;
-        if ($guide_adults > 0 || $guide_children > 0) {
-            $customer_message .= "人数：大人{$guide_adults}名 / 子供{$guide_children}名\n";
-        }
-        $customer_message .= "\n";
-    }
-    if (!empty($form_data['hotelDate'])) {
-        $customer_message .= "【ホテル予約代行サービス】\n";
-        $customer_message .= "予約日：" . $form_data['hotelDate'] . "\n";
-        if (!empty($form_data['hotelFinalSelection'])) {
-            $proposal_num = $form_data['hotelFinalSelection'];
-            $proposal_text = isset($form_data['hotelProposal' . $proposal_num]) ? $form_data['hotelProposal' . $proposal_num] : '';
-            $customer_message .= "ご提案内容：" . $proposal_text . "\n";
-        }
-        $customer_message .= "\n";
-    }
-    if (!empty($form_data['diningDate'])) {
-        $customer_message .= "【飲食店舗・アトラクション予約代行サービス】\n";
-        $customer_message .= "予約日：" . $form_data['diningDate'] . "\n";
-        if (!empty($form_data['diningTime'])) {
-            $customer_message .= "予約時間：" . $form_data['diningTime'] . "\n";
-        }
-        if (!empty($form_data['diningFinalSelection'])) {
-            $proposal_num = $form_data['diningFinalSelection'];
-            $proposal_text = isset($form_data['diningProposal' . $proposal_num]) ? $form_data['diningProposal' . $proposal_num] : '';
-            $customer_message .= "ご提案内容：" . $proposal_text . "\n";
-        }
-        $customer_message .= "\n";
-    }
-    if (isset($form_data['luggageCount']) && intval($form_data['luggageCount']) > 0) {
-        $customer_message .= "【トランクお預かりサービス】\n";
-        $customer_message .= "個数：" . $form_data['luggageCount'] . "個\n";
-        if (!empty($form_data['luggageTime'])) {
-            $customer_message .= "お預かり時間：" . $form_data['luggageTime'] . "\n";
-        }
-        $customer_message .= "\n";
+    // 顧客への自動返信メール
+    // 予約したページの言語（$form_data['lang']）で送る。外国語のときは、いちばん下に日本語の文面も付ける（2026-12-07 依頼主より）
+    $customer_lang = yokohama_concierge_reservation_lang($form_data);
+    $customer_ja = yokohama_concierge_build_customer_email('ja', $post_id, $form_data, $amount_total);
+    $customer_subject = $customer_ja['subject'];
+    $customer_message = $customer_ja['body'];
+    if ($customer_lang !== 'ja') {
+        $customer_local = yokohama_concierge_build_customer_email($customer_lang, $post_id, $form_data, $amount_total);
+        $customer_subject = $customer_local['subject'];
+        $customer_message = $customer_local['body']
+            . "\n\n――――――――――――――――――――\n"
+            . "（以下、日本語の文面です）\n\n"
+            . $customer_ja['body'];
     }
 
-    $customer_message .= "\n";
-    $customer_message .= "【お問い合わせ先】\n";
-    $customer_message .= "YOKOHAMA Concierge（ハマナビサービス）\n";
-    $customer_message .= "Email：info@hamanavi-s.jp\n";
-    $customer_message .= "TEL：070-1526-3845\n";
-    $customer_message .= "※このメールは自動送信されています。\n";
-    $customer_message .= "※正式な予約確定は、担当者からの別途ご連絡をもって完了となります。\n";
-    
     $customer_headers = array(
         'Content-Type: text/plain; charset=UTF-8',
         'From: YOKOHAMA Concierge <' . get_option('admin_email') . '>',
@@ -1934,6 +1868,297 @@ function yokohama_concierge_send_reservation_emails($post_id, $form_data, $amoun
     );
 
     wp_mail($email, $customer_subject, $customer_message, $customer_headers);
+}
+
+/**
+ * 予約したページの言語を返す（ja / en / zh / ko）。分からないときは ja。
+ *
+ * @param array $form_data 予約フォームの内容（決済前に lang を入れて保存してある）
+ * @return string
+ */
+function yokohama_concierge_reservation_lang($form_data) {
+    $lang = isset($form_data['lang']) ? strtolower((string) $form_data['lang']) : '';
+    return in_array($lang, array('ja', 'en', 'zh', 'ko'), true) ? $lang : 'ja';
+}
+
+/**
+ * 予約を送ったページの言語を、送られてきた値（lang）と送信元のURLから決める。
+ * 予約ページは /en/ /zh-tw/ /ko/ の下にある。
+ *
+ * @return string ja / en / zh / ko
+ */
+function yokohama_concierge_detect_request_lang() {
+    $posted = isset($_POST['lang']) ? strtolower(sanitize_text_field(wp_unslash($_POST['lang']))) : '';
+    if (in_array($posted, array('ja', 'en', 'zh', 'ko'), true)) {
+        return $posted;
+    }
+    $referer = isset($_SERVER['HTTP_REFERER']) ? (string) wp_parse_url(wp_unslash($_SERVER['HTTP_REFERER']), PHP_URL_PATH) : '';
+    if (preg_match('#^/(en|zh-tw|zh|ko)/#', $referer, $m)) {
+        return substr($m[1], 0, 2);
+    }
+    return 'ja';
+}
+
+/**
+ * お客さまあての予約受付メールの件名と本文を、指定の言語で作る。
+ * 英語・繁體中文・韓国語の文面は 2026-12-07 に依頼主からもらったもの（ハマナビ_予約受付メール_英中韓_20261207.txt）。
+ *
+ * @param string $lang         ja / en / zh / ko
+ * @param int    $post_id      予約ID
+ * @param array  $form_data    予約フォームの内容
+ * @param int    $amount_total 支払い金額
+ * @return array { subject: string, body: string }
+ */
+function yokohama_concierge_build_customer_email($lang, $post_id, $form_data, $amount_total) {
+    $t = yokohama_concierge_customer_email_texts();
+    $t = isset($t[$lang]) ? $t[$lang] : $t['ja'];
+    $v = function ($key) use ($form_data) {
+        return isset($form_data[$key]) ? (string) $form_data[$key] : '';
+    };
+    $name = $v('name');
+
+    $body  = sprintf($t['greeting'], $name) . "\n";
+    $body .= $t['intro'] . "\n\n";
+    $body .= $t['details'] . "\n";
+    $body .= $t['booking_id'] . '#' . $post_id . "\n";
+    $body .= $t['name'] . $name . "\n";
+    $body .= $t['phone'] . $v('phone') . "\n";
+    $body .= $t['email'] . $v('email') . "\n";
+    $body .= $t['amount'] . '¥' . number_format((int) $amount_total) . "\n";
+    $body .= "\n";
+
+    // 観光ガイドサービス
+    if ($v('guideCourse') !== '') {
+        $course = $v('guideCourse');
+        $area   = $v('guideArea');
+        $body .= $t['guide_title'] . "\n";
+        $body .= $t['course'] . (isset($t['courses'][$course]) ? $t['courses'][$course] : $course) . "\n";
+        if ($area !== '') {
+            $body .= $t['area'] . (isset($t['areas'][$area]) ? $t['areas'][$area] : $area) . "\n";
+        }
+        if ($v('guideDate') !== '') {
+            $body .= $t['date'] . $v('guideDate') . "\n";
+        }
+        $adults   = intval($v('guideAdults'));
+        $children = intval($v('guideChildren'));
+        if ($adults > 0 || $children > 0) {
+            $body .= sprintf($t['people'], $adults, $children) . "\n";
+        }
+        $body .= "\n";
+    }
+
+    // ホテル予約代行サービス
+    if ($v('hotelDate') !== '') {
+        $body .= $t['hotel_title'] . "\n";
+        $body .= $t['date'] . $v('hotelDate') . "\n";
+        if ($v('hotelFinalSelection') !== '') {
+            $body .= $t['choice'] . $v('hotelProposal' . $v('hotelFinalSelection')) . "\n";
+        }
+        $body .= "\n";
+    }
+
+    // 飲食店舗・アトラクション予約代行サービス
+    if ($v('diningDate') !== '') {
+        $body .= $t['dining_title'] . "\n";
+        $body .= $t['date'] . $v('diningDate') . "\n";
+        if ($v('diningTime') !== '') {
+            $body .= $t['time'] . $v('diningTime') . "\n";
+        }
+        if ($v('diningFinalSelection') !== '') {
+            $body .= $t['choice'] . $v('diningProposal' . $v('diningFinalSelection')) . "\n";
+        }
+        $body .= "\n";
+    }
+
+    // トランクお預かりサービス（2026-12-05 から休止中のため、今は申し込みが入らない）
+    if (intval($v('luggageCount')) > 0) {
+        $body .= $t['luggage_title'] . "\n";
+        $body .= sprintf($t['luggage_count'], intval($v('luggageCount'))) . "\n";
+        if ($v('luggageTime') !== '') {
+            $body .= $t['luggage_time'] . $v('luggageTime') . "\n";
+        }
+        $body .= "\n";
+    }
+
+    $body .= $t['footer'] . "\n";
+
+    return array('subject' => $t['subject'], 'body' => $body);
+}
+
+/**
+ * 予約受付メールの言語ごとの文言
+ *
+ * @return array
+ */
+function yokohama_concierge_customer_email_texts() {
+    $footer_common = "Email：info@hamanavi-s.jp\nTEL：070-1526-3845\n";
+
+    return array(
+        'ja' => array(
+            'subject'       => '【YOKOHAMA Concierge】ご予約受付完了／現在手配中のお知らせ',
+            'greeting'      => '%s 様',
+            'intro'         => "この度はYOKOHAMA Concierge（ハマナビサービス）をご利用いただき、誠にありがとうございます。\nご予約のお申し込みおよび決済を確認いたしました。\n現在、ご希望内容に基づき提携店舗・提携事業者へ予約手配を進めております。\nご希望の日時・内容にて手配が完了次第、担当者より正式な「予約確定メール」を改めてお送りいたしますので、今しばらくお待ちください。\nなお、満席・満室・予約不可等によりご希望内容での手配が難しい場合は、同等条件の代替候補をご提案させていただく場合がございます。その際はメールにてご相談申し上げます。",
+            'details'       => '受付内容',
+            'booking_id'    => '予約ID：',
+            'name'          => 'お名前：',
+            'phone'         => '電話番号：',
+            'email'         => 'メールアドレス：',
+            'amount'        => 'お支払い金額：',
+            'guide_title'   => '【観光ガイドサービス】',
+            'course'        => 'コース：',
+            'area'          => 'エリア：',
+            'date'          => '予約日：',
+            'time'          => '予約時間：',
+            'people'        => '人数：大人%d名 / 子供%d名',
+            'hotel_title'   => '【ホテル予約代行サービス】',
+            'dining_title'  => '【飲食店舗・アトラクション予約代行サービス】',
+            'choice'        => 'ご提案内容：',
+            'luggage_title' => '【トランクお預かりサービス】',
+            'luggage_count' => '個数：%d個',
+            'luggage_time'  => 'お預かり時間：',
+            'courses'       => array(
+                'half_audio'       => '半日コース（音声ガイド）',
+                'half_interpreter' => '半日コース（通訳付き）',
+                'full_audio'       => '1日コース（音声ガイド）',
+                'full_interpreter' => '1日コース（通訳付き）',
+                'half'             => '半日コース',
+                'full'             => '1日コース',
+            ),
+            'areas'         => array(
+                'motomachi'   => '元町・山手',
+                'yamashita'   => '山下公園・中華街',
+                'nihonodori'  => '日本大通り',
+                'bashamichi'  => '馬車道',
+                'kannai'      => '関内',
+                'minatomirai' => 'みなとみらい',
+                'sakuragicho' => '桜木町',
+            ),
+            'footer'        => "【お問い合わせ先】\nYOKOHAMA Concierge（ハマナビサービス）\n" . $footer_common . "※このメールは自動送信されています。\n※正式な予約確定は、担当者からの別途ご連絡をもって完了となります。",
+        ),
+        'en' => array(
+            'subject'       => '[YOKOHAMA Concierge] Your booking request has been received – now arranging',
+            'greeting'      => 'Dear %s,',
+            'intro'         => "\nThank you very much for choosing YOKOHAMA Concierge (Hamanavi Service).\nWe have received your booking request and your payment.\nWe are now arranging your booking with our partner shops and businesses based on your request.\nAs soon as the arrangement is complete, our staff will send you a separate \"Booking Confirmation\" email. Thank you for your patience.\nIf your requested date, time or details are not available (fully booked, etc.), we may suggest similar alternatives. In that case, we will contact you by email.",
+            'details'       => 'Booking details',
+            'booking_id'    => 'Booking ID: ',
+            'name'          => 'Name: ',
+            'phone'         => 'Phone: ',
+            'email'         => 'Email: ',
+            'amount'        => 'Amount paid: ',
+            'guide_title'   => '[Sightseeing Guide Service]',
+            'course'        => 'Course: ',
+            'area'          => 'Area: ',
+            'date'          => 'Date: ',
+            'time'          => 'Time: ',
+            'people'        => 'Number of people: Adults %d / Children %d',
+            'hotel_title'   => '[Hotel Booking Service]',
+            'dining_title'  => '[Restaurant & Attraction Booking Service]',
+            'choice'        => 'Your choice: ',
+            'luggage_title' => '[Luggage Storage Service]',
+            'luggage_count' => 'Number of pieces: %d',
+            'luggage_time'  => 'Drop-off time: ',
+            'courses'       => array(
+                'half_audio'       => 'Half-day course (audio guide only)',
+                'half_interpreter' => 'Half-day course (with interpreter)',
+                'full_audio'       => 'Full-day course (audio guide only)',
+                'full_interpreter' => 'Full-day course (with interpreter)',
+                'half'             => 'Half-day course',
+                'full'             => 'Full-day course',
+            ),
+            'areas'         => array(
+                'motomachi'   => 'Motomachi / Yamate',
+                'yamashita'   => 'Yamashita Park / Chinatown',
+                'nihonodori'  => 'Nihon-odori',
+                'bashamichi'  => 'Bashamichi',
+                'kannai'      => 'Kannai',
+                'minatomirai' => 'Minato Mirai',
+                'sakuragicho' => 'Sakuragicho',
+            ),
+            'footer'        => "[Contact]\nYOKOHAMA Concierge (Hamanavi Service)\nEmail: info@hamanavi-s.jp\nTEL: 070-1526-3845\n* This is an automatic email.\n* Your booking is not final until our staff sends you the separate confirmation email.",
+        ),
+        'zh' => array(
+            'subject'       => '【YOKOHAMA Concierge】已收到您的預約／目前安排中',
+            'greeting'      => '%s 您好：',
+            'intro'         => "\n非常感謝您使用 YOKOHAMA Concierge（濱導服務）。\n我們已確認您的預約申請及付款。\n目前正依照您的需求，向合作店家・合作業者進行預約安排。\n安排完成後，負責人員將另行寄送正式的「預約確認信」，敬請稍候。\n若因客滿、無空房或無法預約等原因，難以依照您的需求安排時，我們可能會提出條件相近的替代方案，屆時將以電子郵件與您聯繫。",
+            'details'       => '預約內容',
+            'booking_id'    => '預約編號：',
+            'name'          => '姓名：',
+            'phone'         => '電話：',
+            'email'         => '電子郵件：',
+            'amount'        => '付款金額：',
+            'guide_title'   => '【觀光導覽服務】',
+            'course'        => '行程：',
+            'area'          => '區域：',
+            'date'          => '預約日期：',
+            'time'          => '預約時間：',
+            'people'        => '人數：大人%d位／兒童%d位',
+            'hotel_title'   => '【飯店預約代辦服務】',
+            'dining_title'  => '【餐廳・景點預約代辦服務】',
+            'choice'        => '您選擇的方案：',
+            'luggage_title' => '【行李寄存服務】',
+            'luggage_count' => '件數：%d件',
+            'luggage_time'  => '寄存時間：',
+            'courses'       => array(
+                'half_audio'       => '半日行程（僅語音導覽）',
+                'half_interpreter' => '半日行程（附口譯）',
+                'full_audio'       => '一日行程（僅語音導覽）',
+                'full_interpreter' => '一日行程（附口譯）',
+                'half'             => '半日行程',
+                'full'             => '一日行程',
+            ),
+            'areas'         => array(
+                'motomachi'   => '元町・山手',
+                'yamashita'   => '山下公園・中華街',
+                'nihonodori'  => '日本大通',
+                'bashamichi'  => '馬車道',
+                'kannai'      => '關內',
+                'minatomirai' => '港未來',
+                'sakuragicho' => '櫻木町',
+            ),
+            'footer'        => "【聯絡方式】\nYOKOHAMA Concierge（濱導服務）\n" . $footer_common . "※本郵件為系統自動發送。\n※正式預約須以負責人員另行寄送的確認信為準。",
+        ),
+        'ko' => array(
+            'subject'       => '【YOKOHAMA Concierge】 예약 접수 완료／현재 예약 진행 중 안내',
+            'greeting'      => '%s 님',
+            'intro'         => "\nYOKOHAMA Concierge（하마나비 서비스）를 이용해 주셔서 진심으로 감사드립니다.\n예약 신청과 결제를 확인했습니다.\n현재 고객님의 희망 내용에 따라 제휴 매장・제휴 업체에 예약을 진행하고 있습니다.\n예약이 완료되는 대로 담당자가 정식 「예약 확정 메일」을 다시 보내드리겠습니다. 잠시만 기다려 주세요.\n만석・만실・예약 불가 등으로 희망하신 내용대로 예약이 어려운 경우에는, 비슷한 조건의 다른 후보를 제안드릴 수 있습니다. 그때는 메일로 상담드리겠습니다.",
+            'details'       => '접수 내용',
+            'booking_id'    => '예약 ID：',
+            'name'          => '성함：',
+            'phone'         => '전화번호：',
+            'email'         => '이메일：',
+            'amount'        => '결제 금액：',
+            'guide_title'   => '【관광 가이드 서비스】',
+            'course'        => '코스：',
+            'area'          => '지역：',
+            'date'          => '예약일：',
+            'time'          => '예약 시간：',
+            'people'        => '인원：성인 %d명 / 어린이 %d명',
+            'hotel_title'   => '【호텔 예약 대행 서비스】',
+            'dining_title'  => '【음식점・어트랙션 예약 대행 서비스】',
+            'choice'        => '선택하신 제안：',
+            'luggage_title' => '【짐 보관 서비스】',
+            'luggage_count' => '개수：%d개',
+            'luggage_time'  => '보관 시간：',
+            'courses'       => array(
+                'half_audio'       => '반나절 코스(음성 가이드만)',
+                'half_interpreter' => '반나절 코스(통역 포함)',
+                'full_audio'       => '1일 코스(음성 가이드만)',
+                'full_interpreter' => '1일 코스(통역 포함)',
+                'half'             => '반나절 코스',
+                'full'             => '1일 코스',
+            ),
+            'areas'         => array(
+                'motomachi'   => '모토마치・야마테',
+                'yamashita'   => '야마시타 공원・차이나타운',
+                'nihonodori'  => '니혼오도리',
+                'bashamichi'  => '바샤미치',
+                'kannai'      => '간나이',
+                'minatomirai' => '미나토미라이',
+                'sakuragicho' => '사쿠라기초',
+            ),
+            'footer'        => "【문의처】\nYOKOHAMA Concierge（하마나비 서비스）\n" . $footer_common . "※이 메일은 자동으로 발송되었습니다.\n※정식 예약 확정은 담당자의 별도 연락으로 완료됩니다.",
+        ),
+    );
 }
 
 // Contact Form 7 の自動返信をTranslatePressの言語に合わせて切り替え

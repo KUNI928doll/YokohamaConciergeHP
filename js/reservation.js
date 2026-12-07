@@ -509,6 +509,15 @@ document.addEventListener('DOMContentLoaded', function() {
       // フォームデータを作成
       const formData = new FormData(form);
       
+      // 予約したページの言語を送る（受付メールをこの言語で送るため。TranslatePress の trp_data を優先）
+      const stripeTrpLang = (typeof trp_data !== 'undefined' && trp_data.trp_current_language)
+        ? trp_data.trp_current_language : (document.documentElement.lang || 'ja');
+      const stripeLang = stripeTrpLang.startsWith('en') ? 'en'
+        : stripeTrpLang.startsWith('zh') ? 'zh'
+        : stripeTrpLang.startsWith('ko') ? 'ko'
+        : 'ja';
+      formData.append('lang', stripeLang);
+
       // Stripe決済セッション作成用のアクションを追加
       formData.append('action', window.yokohamaReservation?.stripeAction || 'create_stripe_session');
       
