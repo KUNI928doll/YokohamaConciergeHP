@@ -1713,10 +1713,11 @@ add_action('template_redirect', 'yokohama_concierge_handle_stripe_success');
 
 // Make Webhook送信関数
 function yokohama_concierge_send_to_make_webhook($post_id, $form_data) {
+    // 送り先：依頼主のスプレッドシートの Google Apps Script（2026-12-09 依頼主より Make から切り替え）
     // wp-config.php で YOKOHAMA_MAKE_WEBHOOK_URL を定義するとそちらを優先（URLをコード外で管理できる）
     $webhook_url = defined('YOKOHAMA_MAKE_WEBHOOK_URL')
         ? YOKOHAMA_MAKE_WEBHOOK_URL
-        : 'https://hook.us2.make.com/q4s664foazn8sn737ccpojfh964enyuu';
+        : 'https://script.google.com/macros/s/AKfycbydlSYxpRFV6P5UG5TXjqqfLzj5--0FDCeM0iLk4HRGofRkHmVWFV_9ZDXYfvurTfIiHA/exec';
 
     $fd = $form_data;
 
